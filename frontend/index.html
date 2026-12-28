@@ -586,7 +586,8 @@
     <header class="topbar">
       <div class="brand">Resume</div>
       <nav class="nav" aria-label="이력서 섹션">
-        <a href="#skills">기술</a><a href="#experience">경력</a><a href="#projects">프로젝트</a><a href="#other">기타 경험</a><a href="#education">학력, 자격</a>
+        <a href="#skills">기술</a><a href="#experience">경력</a><a href="#projects">프로젝트</a><a href="#other">기타 경험</a><a
+          href="#education">학력, 자격</a>
       </nav>
     </header>
     <main>
@@ -594,16 +595,17 @@
         <div>
           <h1 id="name">남승철</h1>
           <p class="role">Frontend Engineer</p>
-          <p class="tagline">광고 플랫폼 프론트엔드 6년 | 광고 데이터 업무 도구, 셀프서브 리포트, 디자인 시스템, AI 기반 개발 프로세스</p>
+          <p class="tagline">광고 플랫폼 프론트엔드 6년 | 광고 데이터 업무 도구, 셀프서브 리포트, 디자인 시스템</p>
           <p class="contact"><a href="mailto:nexus2493@gmail.com">nexus2493@gmail.com</a></p>
         </div>
       </section>
       <section class="intro" aria-labelledby="summary-label">
         <p class="intro-label" id="summary-label">Summary</p>
         <ul>
-          <li>대용량 광고 테이블, 광고 성과 차트(Chart.js, Recharts), 분석 필터 등 데이터 업무 도구 개발</li>
-          <li>마케터용 셀프서브 리포트 도구와 Google Sheets 애드온(예약 실행 전환 약 70%)을 0→1로 단독 출시</li>
-          <li>사내 디자인 시스템 설계, 운영과 Claude Code 플러그인 마켓플레이스 구축으로 팀 개발 생산성 개선</li>
+          <li>약 6년간 광고 플랫폼의 데이터 업무 도구와 광고주용 서비스 프론트엔드 개발</li>
+          <li>광고 소재 탐색부터 파트너십 광고 생성, 광고 코드 검증, 성과 분석까지 광고 업무 흐름 구현</li>
+          <li>셀프서브 리포트 도구와 Google Sheets 애드온을 개발해 출시하고, 예약 실행 전환 약 70% 달성</li>
+          <li>사내 디자인 시스템 설계·운영과 대용량 테이블·차트·입력 컴포넌트의 공통화, 성능 개선(호스트 앱 JS 약 19MB → 3.5MB)</li>
         </ul>
       </section>
       <article class="content">
@@ -626,7 +628,7 @@
 </tr>
 <tr>
 <td>UI, 디자인 시스템</td>
-<td>Vanilla Extract, Tailwind, Storybook, Ariakit, Base UI, Radix UI</td>
+<td>Ariakit, Radix UI, Base UI, Vanilla Extract, Tailwind, Storybook</td>
 </tr>
 <tr>
 <td>테스트</td>
@@ -634,7 +636,7 @@
 </tr>
 <tr>
 <td>기타</td>
-<td>Python, FastAPI, GraphQL(API 서버 구축 경험), AWS, Docker, GitHub Actions</td>
+<td>Python, FastAPI, GraphQL(API 서버 개발), AWS, Docker, GitHub Actions</td>
 </tr>
 <tr>
 <td>AI</td>
@@ -665,44 +667,40 @@
 <p>데이터센터, 리포트 생성, 매체 연동, 멀티테넌시, 마이크로 프론트엔드(MFE) 관리</p>
 <p><strong>광고 데이터센터 (리포트 생성)</strong></p>
 <ul>
-<li><strong>서버 상태 단일화</strong>: 서버 데이터를 스토어에 복사해 동기화하던 구조를 쿼리 캐시 단일 출처로 바꾸고, 캐시 갱신 시점을 직접 제어</li>
+<li><strong>서버 상태 관리 구조 개선</strong>: 별도 스토어에 복제하던 서버 상태를 TanStack Query 캐시로 일원화해 중복 상태와 동기화 로직을 제거하고, 캐시 갱신 시점을 제어해 데이터 일관성 확보</li>
 <li><strong>재요청 최적화</strong>: 결과가 같은 작업은 캐시를 재사용하고, 순서대로 호출하던 API 두 개를 하나로 합쳐 조회당 호출을 절반으로 줄임</li>
 <li><strong>대용량 테이블 최적화와 자동 포커스</strong>: 컬럼 가상화와 메모이제이션을 적용하고, 탭을 바꾸면 가상화된 테이블에서도 관련 컬럼으로 자동 스크롤되게 구현</li>
 <li><strong>오류 시 자동 복구</strong>: 컬럼 연결 작업이 실패하면 마지막 저장본과 비교해 이전 상태로 되돌리거나 해당 부분만 초기화해, 깨진 상태로 남지 않게 함</li>
 </ul>
 <p><strong>광고 데이터센터 (광고 리포트 간편 생성)</strong></p>
 <ul>
-<li><strong>0→1 단독 출시</strong>: 매체 계정 선택부터 컬럼 구성, 리포트 확인까지 4단계 셀프서브 흐름을 테크스펙부터 운영 배포까지 3개월 만에 단독 개발</li>
+<li><strong>셀프서브 리포트 흐름</strong>: 매체 계정 선택부터 컬럼 구성, 리포트 확인까지 4단계 셀프서브 흐름을 0→1까지 개발</li>
 <li><strong>수식 에디터 구현</strong>: 사용자가 직접 계산 컬럼을 만드는 수식 에디터를 라이브러리 없이 contentEditable로 구현하고 자동완성 목록은 Ariakit Combobox로 키보드 탐색을 지원. 공용 컴포넌트로 만들어 기존 리포트 생성 흐름의 계산/병합 컬럼 입력까지 확대 적용</li>
 </ul>
 <p><strong>광고 데이터센터 (외부 데이터 업로드)</strong></p>
 <ul>
-<li><strong>OAuth 왕복 시 상태 유지</strong>: 구글 OAuth로 앱을 벗어났다 돌아와도 보던 목록 위치를 유지하고, 앱 안에서 다른 화면으로 이동할 때만 초기화</li>
-<li><strong>페이지 전환 깜빡임 제거</strong>: 페이지를 넘길 때 로딩 화면 대신 이전 페이지를 유지한 채 다음 데이터를 불러오도록 구현</li>
+<li><strong>OAuth 왕복과 페이지 전환</strong>: 구글 OAuth를 다녀와도 목록 위치를 유지하고, 페이지 전환 시 이전 화면을 유지한 채 다음 데이터를 불러오도록 구현</li>
 </ul>
 <p><strong>광고 자산관리 (매체 연동, 다국어 지원)</strong></p>
 <ul>
-<li><strong>매체 연동 폼 공통화</strong>: Google Ads, GA4, Facebook, TikTok 등의 연동 폼을 공통 컴포넌트로 통합하고 매체별 로직을 커스텀 훅으로 분리해, 신규 매체 추가 시 UI 중복 구현 제거, 개발 공수 단축</li>
+<li><strong>매체 연동 폼 공통화</strong>: Google Ads, GA4, Facebook, TikTok 등의 연동 폼을 공통 컴포넌트로 통합하고 매체별 연동 로직을 커스텀 훅으로 분리해, 신규 매체 추가 시 UI 중복 구현을 제거하고 연동 구조를 표준화</li>
 <li><strong>다국어</strong>: 20개 이상 기능 모듈에 한/영 다국어 적용, 브라우저 언어 감지와 쿠키 설정 우선순위로 세션 간 언어 일관성 확보</li>
 </ul>
 <p><strong>멀티테넌시 클라이언트 아키텍처 (조직 → 워크스페이스)</strong></p>
 <ul>
-<li><strong>테넌트 컨텍스트 확장</strong>: 스토리지에만 두던 조직 정보에 URL 우선 적용을 더해, 외부 서비스에서 특정 조직 화면으로 바로 진입하도록 지원</li>
-<li><strong>조직 단위 토큰 제어</strong>: 토큰의 조직과 현재 조직이 다르면 재발급하고, 교체가 끝나기 전에는 리모트 앱을 렌더하지 않아 이전 조직 토큰으로 요청이 나가지 않게 함</li>
+<li><strong>조직 단위 테넌트 제어</strong>: URL 우선 조직 컨텍스트로 외부 서비스에서 특정 조직 화면에 바로 진입하게 하고, 토큰의 조직이 다르면 재발급이 끝날 때까지 리모트 앱을 렌더하지 않아 이전 조직 토큰 요청을 차단</li>
 <li><strong>계층형 진입 제어</strong>: 조직/워크스페이스가 없으면 선택 화면으로 보내고, 상위 화면으로 돌아가면 하위 값을 자동으로 비워 잘못된 조합으로 진입하지 않게 함</li>
 </ul>
 <p><strong>마이크로 프론트엔드 구조 개선</strong></p>
 <ul>
 <li><strong>번들 크기 개선</strong>: 운영 번들에 인라인되던 소스맵을 숨김 소스맵으로 분리하고, MF로 통째 공유되던 아이콘 패키지를 앱별 트리쉐이킹으로 바꿔 호스트 앱 JS를 <strong>약 19MB → 3.5MB</strong>로 줄임(5개 앱 합계 <strong>13.7MB 감소</strong>)</li>
-<li><strong>FSD 도입과 확산</strong>: 데이터센터에 FSD를 처음 도입해 데이터 업로드, 호스트 앱까지 확산하고, 호스트 앱에는 디자인 시스템과 함께 적용해 레이어 방향을 린트로 강제</li>
-<li><strong>로딩 개선</strong>: 권한 준비 상태를 추적해 워크스페이스 전환 시 이전 권한 화면 노출을 없애고, 루트가 아닌 경로에서는 불필요한 초기 조회를 기다리지 않게 해 로딩이 이중으로 보이던 문제 제거</li>
-</ul>
+<li><strong>FSD 도입과 확산</strong>: 데이터센터에 FSD를 처음 도입해 데이터 업로드, 호스트 앱까지 확산하고, 호스트 앱에는 디자인 시스템과 함께 적용해 레이어 방향을 린트로 강제</li></ul>
 <h3>인플루언서 마케팅 센터 - 브랜디드 콘텐츠, 파트너십 광고 관리</h3>
 <p>2026.03 ~ 2026.06</p>
-<p>인스타그램 브랜디드 콘텐츠 탐색부터 파트너십 광고 생성, 성과 분석까지 프론트엔드 단독 개발</p>
+<p>인스타그램 브랜디드 콘텐츠 탐색부터 파트너십 광고 생성, 성과 분석까지 전체 프론트엔드 흐름 설계 및 개발</p>
 <ul>
 <li><strong>콘텐츠 갤러리</strong>: 이미지, 동영상, 캐러셀 콘텐츠를 유형별로 거르는 무한 스크롤 갤러리와 댓글이 달린 콘텐츠 상세를 구현</li>
-<li><strong>파트너십 광고 생성</strong>: 브랜디드 콘텐츠로 광고를 만드는 생성 흐름과 광고 코드 입력 검증(즉시 검증, 고칠 항목 표, 재검증), 구글 시트 연동을 개발</li>
+<li><strong>파트너십 광고 생성</strong>: 브랜디드 콘텐츠를 파트너십 광고로 전환하는 생성 흐름을 구현하고, 광고 코드를 입력 즉시 검증해 오류 항목을 목록으로 보여 주고 수정 후 재검증하도록 구성. 광고 코드 목록은 구글 시트와 동기화</li>
 <li><strong>광고 성과 분석</strong>: Chart.js 기반 성과, 팔로워 추이 차트와 요약 카드, 코호트, 성과 표를 만들고, 썸네일에서 원본 게시물로 바로 이동하도록 구성</li>
 </ul>
 <h3>Google Sheets 애드온 - 광고 데이터 예약 내보내기 앱 (Sheet-Connector)</h3>
@@ -721,7 +719,7 @@
 <li><strong>주간 리포트</strong>: 막대, 퍼널, 영상, 소재별 분석과 최우수 광고를 담은 주간 리포트 페이지를 만들고 엑셀 다운로드를 지원</li>
 <li><strong>공통 차트 컴포넌트</strong>: Recharts 기반 이중 y축, 막대, 선, 원 차트와 공통 툴팁, 범례를 컴포넌트로 정리해 대시보드와 리포트에서 재사용</li>
 <li><strong>분석 필터</strong>: 지표 최대 10개 비교, 매체별 필터 선택 유지, 사용자 지정 열 구성 저장 등 분석 조건을 유지하는 필터를 구현</li>
-<li><strong>Tag-Center, 광고 측정</strong>: 광고 태그 요청 기능을 만들고 매체별 요청 형식을 표준화, GTM, GA4, 픽셀 설치와 전환 과집계 진단을 지원</li>
+<li><strong>Tag-Center, 광고 측정</strong>: 광고 태그 요청 기능을 만들고 매체별 요청 형식을 표준화</li>
 </ul>
 <h3>디자인 시스템 - 사내 공통 컴포넌트, 디자인 토큰</h3>
 <p>2024.02 ~ 현재</p>
@@ -732,7 +730,6 @@
 <li><strong>AI 에이전트용 문서 자동화</strong>: 컴포넌트 사용법 문서(manifest, llms.txt)를 자동 생성해 AI 에이전트가 최신 디자인 시스템을 참조하도록 구성</li>
 </ul>
 <h2 id="other">기타 경험</h2>
-<h4 class="other-title">MadGrow - AI 마케팅 자동화 플랫폼 <span class="other-period">2026.06 ~ 현재 (2026.10 런칭)</span></h4>
 <h4 class="other-title">MadGrow - AI 마케팅 자동화 플랫폼 <span class="other-period">2026.06 ~ 현재</span></h4>
 <ul>
 <li>신규 제품의 프론트엔드와 BFF를 맡아 광고 성과 개요 리포트와 캠페인 드릴다운, 광고 계정 연동, 다단계 온보딩(이어하기)을 개발</li>
