@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="남승철 Frontend Engineer 이력서 | 광고 플랫폼 프론트엔드, 대규모 데이터 UI, 아키텍처, BFF">
-  <title>남승철 | Frontend Engineer</title>
+  <meta name="description" content="남승철 Product Engineer 이력서 | 광고 데이터 제품, 신규 제품 출시, 프론트엔드·BFF·API">
+  <title>남승철 | Product Engineer</title>
   <style>
     :root {
       color-scheme: light;
@@ -374,6 +374,21 @@
       color: var(--muted)
     }
 
+    .other-title {
+      font-size: 16px;
+      line-height: 1.4;
+      letter-spacing: -.02em;
+      margin: 22px 0 4px;
+      font-weight: 750
+    }
+
+    .other-period {
+      margin-left: 8px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--muted)
+    }
+
     .content h2#projects~h3 {
       margin-top: 34px
     }
@@ -564,200 +579,391 @@
       }
     }
   </style>
+  <style>
+    .tabs{display:flex;gap:4px}
+    .tab{appearance:none;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--muted);padding:8px 14px;border-bottom:2px solid transparent;text-decoration:none;cursor:pointer}
+    .tab:hover,.tab:focus-visible{color:var(--blue);outline:none}
+    .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--blue)}
+    .panel[hidden]{display:none}
+    .meta{margin:0 0 6px;color:var(--muted);font-size:13px;font-weight:650}
+    .role-line{margin:4px 0 12px;font-size:14px}
+    .sub{margin:18px 0 6px;font-weight:750}
+    .timeline{width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+    .roadmap{border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;margin:14px 0 26px;overflow-x:auto;background:var(--canvas)}
+    .rm-grid{min-width:640px}
+    .rm-row{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:12px;min-height:38px}
+    .rm-row+.rm-row{border-top:1px dashed var(--line)}
+    .rm-label{font-size:13px;line-height:1.3}
+    .rm-label strong{display:block;font-size:13.5px}
+    .rm-label span{color:var(--muted);font-size:11.5px}
+    .rm-track{position:relative;height:38px;background-image:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px calc(100% / 6))}
+    .rm-bar{position:absolute;top:10px;height:18px;border-radius:5px;background:#9db8d6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .rm-bar.is-ongoing{background:var(--blue)}
+    .rm-bar.is-ongoing::after{content:"";position:absolute;right:-1px;top:50%;width:0;height:0;border-left:7px solid var(--blue);border-top:9px solid transparent;border-bottom:9px solid transparent;transform:translate(100%,-50%)}
+    .rm-axis .rm-track{height:auto;background:none}
+    .rm-years{display:grid;grid-template-columns:repeat(6,1fr);font-size:11.5px;color:var(--muted);font-weight:700}
+    .rm-years span{padding-left:4px;border-left:1px solid var(--line)}
+    .rm-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:12px;color:var(--muted)}
+    .rm-legend i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .rm-scale{display:inline-flex;align-items:center;gap:3px}
+    .rm-track.heat{display:grid;grid-template-columns:repeat(72,1fr);align-items:center}
+    .rm-cell{height:18px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .rm-cell.first{border-radius:5px 0 0 5px}
+    .rm-cell.last{border-radius:0 5px 5px 0}
+    .rm-cell.first.last{border-radius:5px}
+    .lv0{background:#e6edf5}
+    .lv1{background:#c3d7ec}
+    .lv2{background:#93b8de}
+    .lv3{background:#5291d2}
+    .lv4{background:#2172c4}
+    @media print{
+      .tabs,.footer{display:none}
+      body[data-tab="resume"] .shell{padding:0 12mm 6mm}
+      body[data-tab="resume"] .hero{padding:6mm 0 4mm}
+      body[data-tab="resume"] h1{font-size:28pt}
+      body[data-tab="resume"] h2{margin-top:6mm;font-size:14pt}
+      body[data-tab="resume"] h3{margin-top:4mm;font-size:11.5pt}
+      body[data-tab="resume"] ul{margin:4px 0 8px}
+      body[data-tab="resume"] li{margin:2px 0}
+      body[data-tab="resume"] table{margin:6px 0 10px}
+      body[data-tab="resume"] th,body[data-tab="resume"] td{padding:5px 8px}
+      body[data-tab="resume"] .intro{padding:4mm 0}
+    }
+  </style>
 </head>
 
-<body>
-  <!-- <div class="shell">
+<body data-tab="resume">
+  <div class="shell">
     <header class="topbar">
       <div class="brand">Resume</div>
-      <nav class="nav" aria-label="이력서 섹션">
-        <a href="#skills">기술</a><a href="#experience">경력</a><a href="#projects">프로젝트</a><a href="#education">학력, 자격</a>
+      <nav class="tabs" role="tablist" aria-label="문서">
+        <a class="tab" role="tab" id="tab-resume" href="#resume" aria-controls="resume" aria-selected="true">이력서</a>
+        <a class="tab" role="tab" id="tab-career" href="#career" aria-controls="career" aria-selected="false">경력기술서</a>
+        <a class="tab" role="tab" id="tab-timeline" href="#timeline" aria-controls="timeline" aria-selected="false">타임라인</a>
       </nav>
     </header>
     <main>
+      <section class="panel" id="resume" role="tabpanel" aria-labelledby="tab-resume">
       <section class="hero" aria-labelledby="name">
         <div>
           <h1 id="name">남승철</h1>
-          <p class="role">Frontend Engineer</p>
-          <p class="tagline">광고 플랫폼 프론트엔드 6년 | 광고 데이터 업무 도구, 셀프서브 리포트, 디자인 시스템, AI 기반 개발 프로세스</p>
+          <p class="role">Product Engineer</p>
+          <p class="tagline">광고 데이터 제품 6년 | 신규 제품 출시, 프론트엔드부터 BFF·API까지</p>
           <p class="contact"><a href="mailto:nexus2493@gmail.com">nexus2493@gmail.com</a></p>
         </div>
       </section>
       <section class="intro" aria-labelledby="summary-label">
         <p class="intro-label" id="summary-label">Summary</p>
         <ul>
-          <li>대용량 광고 테이블, Recharts 기반 광고주 대시보드와 공통 차트, 분석 필터 등 데이터 업무 도구 개발</li>
-          <li>마케터용 셀프서브 리포트 도구와 Google Sheets 애드온(예약 실행 전환 약 70%)을 0→1로 단독 출시</li>
-          <li>사내 디자인 시스템 설계, 운영과 Claude Code 플러그인 마켓플레이스 구축으로 팀 개발 생산성 개선</li>
+          <li>약 6년간 광고 데이터 제품을 만들며 MadGrow, Google Sheets 애드온, 셀프서브 간편 리포트를 출시까지 개발</li>
+          <li>프론트엔드를 중심으로 Next.js BFF와 FastAPI 백엔드까지 맡아 화면부터 API까지 한 흐름으로 구현</li>
+          <li>광고 콘텐츠 탐색부터 파트너십 광고 생성, 광고 코드 검증, 성과 분석까지 광고 업무 흐름 구현</li>
+          <li>Google Sheets 애드온 출시 후 시트 내보내기의 약 70%가 예약 실행으로 처리됨</li>
+          <li>사내 디자인 시스템을 구축·운영하며 입력·선택·테이블 컴포넌트를 공통화</li>
         </ul>
       </section>
       <article class="content">
-<h2 id="skills">기술</h2>
+<h2>기술</h2>
 <table>
-<thead>
-<tr>
-<th>영역</th>
-<th>기술</th>
-</tr>
-</thead>
 <tbody>
-<tr>
-<td>Frontend</td>
-<td>React, TypeScript, Next.js(App Router, Route Handler BFF), Module Federation, FSD</td>
-</tr>
-<tr>
-<td>데이터, 상태</td>
-<td>TanStack Query, TanStack Table, TanStack Virtual, Zustand, react-hook-form</td>
-</tr>
-<tr>
-<td>UI, 디자인 시스템</td>
-<td>Vanilla Extract, Tailwind, Storybook, Ariakit, Base UI, Radix UI</td>
-</tr>
-<tr>
-<td>테스트</td>
-<td>Vitest, Testing Library, MSW</td>
-</tr>
-<tr>
-<td>기타</td>
-<td>Python, FastAPI, GraphQL(API 서버 구축 경험), AWS, Docker, GitHub Actions</td>
-</tr>
-<tr>
-<td>AI</td>
-<td>Claude Code(플러그인, 스킬)</td>
-</tr>
+<tr><td>Frontend</td><td>React, TypeScript, Next.js(App Router), Module Federation, FSD</td></tr>
+<tr><td>BFF, Backend</td><td>Next.js Route Handler, SSE, Python, FastAPI, GraphQL, PostgreSQL</td></tr>
+<tr><td>데이터, 상태</td><td>TanStack Query, TanStack Table, TanStack Virtual, Zustand, react-hook-form, Recharts, Chart.js</td></tr>
+<tr><td>인프라, 인증</td><td>AWS(Cognito, Lambda, S3), Docker, GitHub Actions</td></tr>
+<tr><td>UI, 테스트</td><td>Base UI, Radix UI, Tailwind, Vanilla Extract, Storybook, Vitest, Testing Library, MSW</td></tr>
+<tr><td>AI</td><td>Claude Code(플러그인, 스킬)</td></tr>
 </tbody>
 </table>
-<h2 id="experience">경력</h2>
-<table>
-<thead>
-<tr>
-<th>기간</th>
-<th>회사</th>
-<th>역할</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2021.04 ~ 현재</td>
-<td>매드업</td>
-<td>프론트엔드 개발</td>
-</tr>
-</tbody>
-</table>
-<h2 id="projects">프로젝트</h2>
-<h3>LEVER Xpert - 광고 데이터 통합, 리포트 플랫폼</h3>
-<p>2022.09 ~ 현재</p>
-<p>데이터센터, 리포트 생성, 매체 연동, 멀티테넌시, 마이크로 프론트엔드(MFE) 관리</p>
-<p><strong>광고 데이터센터 (리포트 생성)</strong></p>
+<h2>경력</h2>
+<p><strong>매드업</strong> | 프론트엔드 개발 | 2021.04 ~ 현재</p>
+<h2>핵심 프로젝트</h2>
+<h3>MadGrow - AI 마케팅 자동화 플랫폼</h3>
+<p>2026.06 ~ 현재</p>
 <ul>
-<li><strong>서버 상태 단일화</strong>: 서버 데이터를 스토어에 복사해 동기화하던 구조를 쿼리 캐시 단일 출처로 바꾸고, 캐시 갱신 시점을 직접 제어</li>
-<li><strong>재요청 최적화</strong>: 결과가 같은 작업은 캐시를 재사용하고, 순서대로 호출하던 API 두 개를 하나로 합쳐 조회당 호출을 절반으로 줄임</li>
-<li><strong>대용량 테이블 최적화와 자동 포커스</strong>: 컬럼 가상화와 메모이제이션을 적용하고, 탭을 바꾸면 가상화된 테이블에서도 관련 컬럼으로 자동 스크롤되게 구현</li>
-<li><strong>오류 시 자동 복구</strong>: 컬럼 연결 작업이 실패하면 마지막 저장본과 비교해 이전 상태로 되돌리거나 해당 부분만 초기화해, 깨진 상태로 남지 않게 함</li>
-</ul>
-<p><strong>광고 데이터센터 (광고 리포트 간편 생성)</strong></p>
-<ul>
-<li><strong>0→1 단독 출시</strong>: 매체 계정 선택부터 컬럼 구성, 리포트 확인까지 4단계 셀프서브 흐름을 테크스펙부터 운영 배포까지 3개월 만에 단독 개발</li>
-<li><strong>수식 에디터 구현</strong>: 사용자가 직접 계산 컬럼을 만드는 수식 에디터를 라이브러리 없이 contentEditable로 구현하고 자동완성 목록은 Ariakit Combobox로 키보드 탐색을 지원. 공용 컴포넌트로 만들어 기존 리포트 생성 흐름의 계산/병합 컬럼 입력까지 확대 적용</li>
-</ul>
-<p><strong>광고 데이터센터 (외부 데이터 업로드)</strong></p>
-<ul>
-<li><strong>OAuth 왕복 시 상태 유지</strong>: 구글 OAuth로 앱을 벗어났다 돌아와도 보던 목록 위치를 유지하고, 앱 안에서 다른 화면으로 이동할 때만 초기화</li>
-<li><strong>페이지 전환 깜빡임 제거</strong>: 페이지를 넘길 때 로딩 화면 대신 이전 페이지를 유지한 채 다음 데이터를 불러오도록 구현</li>
-</ul>
-<p><strong>광고 자산관리 (매체 연동, 다국어 지원)</strong></p>
-<ul>
-<li><strong>매체 연동 폼 공통화</strong>: Google Ads, GA4, Facebook, TikTok 등의 연동 폼을 공통 컴포넌트로 통합하고 매체별 로직을 커스텀 훅으로 분리해, 신규 매체 추가 시 UI 중복 구현 제거, 개발 공수 단축</li>
-<li><strong>다국어</strong>: 20개 이상 기능 모듈에 한/영 다국어 적용, 브라우저 언어 감지와 쿠키 설정 우선순위로 세션 간 언어 일관성 확보</li>
-</ul>
-<p><strong>멀티테넌시 클라이언트 아키텍처 (조직 → 워크스페이스)</strong></p>
-<ul>
-<li><strong>테넌트 컨텍스트 확장</strong>: 스토리지에만 두던 조직 정보에 URL 우선 적용을 더해, 외부 서비스에서 특정 조직 화면으로 바로 진입하도록 지원</li>
-<li><strong>조직 단위 토큰 제어</strong>: 토큰의 조직과 현재 조직이 다르면 재발급하고, 교체가 끝나기 전에는 리모트 앱을 렌더하지 않아 이전 조직 토큰으로 요청이 나가지 않게 함</li>
-<li><strong>계층형 진입 제어</strong>: 조직/워크스페이스가 없으면 선택 화면으로 보내고, 상위 화면으로 돌아가면 하위 값을 자동으로 비워 잘못된 조합으로 진입하지 않게 함</li>
-</ul>
-<p><strong>마이크로 프론트엔드 구조 개선</strong></p>
-<ul>
-<li><strong>번들 크기 개선</strong>: 운영 번들에 인라인되던 소스맵을 숨김 소스맵으로 분리하고, MF로 통째 공유되던 아이콘 패키지를 앱별 트리쉐이킹으로 바꿔 호스트 앱 JS를 <strong>약 19MB → 3.5MB</strong>로 줄임(5개 앱 합계 <strong>13.7MB 감소</strong>)</li>
-<li><strong>FSD 도입과 확산</strong>: 데이터센터에 FSD를 처음 도입해 데이터 업로드, 호스트 앱까지 확산하고, 호스트 앱에는 디자인 시스템과 함께 적용해 레이어 방향을 린트로 강제</li>
-<li><strong>로딩 개선</strong>: 권한 준비 상태를 추적해 워크스페이스 전환 시 이전 권한 화면 노출을 없애고, 루트가 아닌 경로에서는 불필요한 초기 조회를 기다리지 않게 해 로딩이 이중으로 보이던 문제 제거</li>
-</ul>
-<p><strong>개발 생산성, 팀 리딩</strong></p>
-<ul>
-<li>OpenAPI 타입 자동 생성과 MSW 모킹 환경을 구축해 서버 완성 전 프론트 개발/테스트 가능</li>
-<li>패키지 설치 과정의 PAT 하드코딩을 제거해 토큰 없는 인증 방식으로 전환</li>
-<li>팀 스크럼 마스터(2023 하반기, 2026 상반기): 스프린트 플래닝, 리뷰, 회고 운영, 스프린트 문서 작성 플러그인 자동화</li>
+<li>신규 제품의 프론트엔드와 Next.js BFF를 중심으로 FastAPI 백엔드 API까지 개발</li>
+<li>광고 성과 리포트 탭 API 연결과 드릴다운, 온보딩 이어 하기, OAuth 팝업 연동 구현</li>
+<li>httpOnly 쿠키와 서버 프록시 기반 인증, Google One Tap·소셜 로그인 연동</li>
+<li>AI 에이전트 채팅의 실시간 안읽음 알림(SSE)과 스크린샷 첨부를 화면부터 API까지 구현하고, 키 입력 반응 시간 p50을 <strong>97.5ms → 5.8ms</strong>로 개선</li>
+<li>전일 성과를 메일·Slack으로 보내는 Daily Report 발송 등 백엔드 API 개발</li>
 </ul>
 <h3>Google Sheets 애드온 - 광고 데이터 예약 내보내기 앱 (Sheet-Connector)</h3>
-<p>2025.09 ~ 2026.09</p>
-<p>Google Workspace Marketplace 공식 출시 | 범위 정의부터 구글 심사까지</p>
+<p>2025.09 ~ 2026.12 | Google Workspace Marketplace 공식 출시</p>
 <ul>
-<li>Apps Script ES5 코드를 React 보일러플레이트로 전환하고, 디자인 시스템을 적용해 일관성과 재사용성을 높여 개발 시간을 단축, <strong>킥오프 기준 3개월 만에 구글 앱 출시</strong>(2025.12)</li>
-<li>출시 후 고객사의 데이터센터 내보내기 <strong>약 70%가 수동 다운로드 대신 예약 실행</strong>으로 처리됨(2026.10 기준)</li>
-<li>디자인 시스템 경량화로 번들 gzip <strong>24.6% 감소</strong>, 초기 로드 타임 <strong>약 5초 → 2초 단축</strong></li>
+<li>시트로 리포트를 내보내고 정기적으로 갱신하는 예약 실행 기능을 개발하고, Apps Script 실행 제한 때문에 데이터 처리를 백엔드로 위임하는 구조를 주도</li>
+<li>출시 후 시트 내보내기의 <strong>약 70%가 예약 실행</strong>으로 처리됨(2026.10, 건수 기준)</li>
 </ul>
-<h3>디자인 시스템 - 사내 공통 컴포넌트, 디자인 토큰</h3>
-<p>2024.02 ~ 현재</p>
-<p>여러 서비스에서 함께 사용하는 사내 디자인 시스템 설계, 컴포넌트 개발, 토큰 자동화</p>
+<h3>LEVER Xpert - 데이터센터 (광고 데이터 통합, 리포트 생성)</h3>
+<p>2022.09 ~ 2026.12</p>
 <ul>
-<li><strong>설계 기준 수립</strong>: 자유 조립형 UI와 완성형 컴포넌트를 분리하고 <strong>3곳 이상 반복 시 공통 승격</strong> 기준을 세워 패키지를 단방향 의존으로 분리. Figma 토큰을 코드 토큰으로 자동 변환</li>
-<li><strong>공통 컴포넌트 개발, 운영</strong>: 사내 디자인 시스템의 주요 기여자로 콤보박스, 트리 드롭다운 등 데이터 입력 컴포넌트를 개발하고, 키보드 조작과 대량 옵션 가상화를 적용</li>
-<li><strong>AI 에이전트용 문서 자동화</strong>: 컴포넌트 사용법 문서(manifest, llms.txt)를 자동 생성해 AI 에이전트가 최신 디자인 시스템을 참조하도록 구성</li>
+<li>광고 데이터센터의 서버 상태를 TanStack Query 캐시로 일원화하고, 선택 컬럼을 테이블 응답에 포함해 조회당 API 호출 2회 → 1회</li>
+<li>대용량 매핑 테이블에 컬럼 가상화와 자동 포커스를 적용하고, 매핑 생성 실패 시 자동 복구 구현</li>
+<li>마케터가 직접 리포트를 만드는 4단계 셀프서브 간편 리포트를 처음부터 출시까지 개발</li>
+<li>조직 단위 토큰 제어와 계층형 진입 제어로 멀티테넌시 클라이언트 구조 개선</li>
+<li>인라인 소스맵 분리와 아이콘 트리쉐이킹으로 호스트 앱 JS <strong>약 19MB → 3.5MB</strong> 축소</li>
 </ul>
-<h3>Biz Lever - 광고주 성과 대시보드, 주간 리포트</h3>
+<h2>그 외 프로젝트</h2>
+<h3>사내 플랫폼과 운영 도구</h3>
+<p>2024.02 ~ 2026.11</p>
+<ul>
+<li><strong>사내 백오피스</strong>: FastAPI·GraphQL 서버를 구축하고, 데이터 재수집 요청과 예약 내보내기 모니터링 운영 화면을 API까지 함께 개발</li>
+<li><strong>통합 인증 서비스</strong>: AWS Cognito 기반 로그인·회원가입 웹을 Next.js로 구축하고 App Router와 BFF로 전환</li>
+</ul>
+<h3>디자인 시스템 - 사내 공통 컴포넌트</h3>
+<p>2025.12 ~ 현재</p>
+<ul>
+<li>Select, DatePicker, BaseTable, Toast 등 공통 컴포넌트를 헤드리스 패턴으로 구현</li>
+<li>Radix UI → Base UI 전환과 changesets·Chromatic 기반 배포·시각 리뷰 체계 구성</li>
+</ul>
+<h3>LEVER Xpert - 인플루언서 마케팅 센터</h3>
+<p>2026.03 ~ 2026.05</p>
+<ul>
+<li>콘텐츠 탐색, 파트너십 광고 생성, 광고 코드 검증, 성과 분석까지 전체 프론트엔드 흐름 설계 및 개발</li>
+<li>이미지·동영상·캐러셀 콘텐츠 갤러리와 Chart.js 기반 광고 성과 차트 구현</li>
+</ul>
+<h3>Biz Lever - 광고주 성과 대시보드</h3>
 <p>2021.05 ~ 2022.08</p>
-<p>광고주용 성과 대시보드, 주간 리포트, 공통 차트, 분석 필터 프론트엔드 개발</p>
 <ul>
-<li><strong>광고주 성과 대시보드</strong>: 매체별 성과 현황, 통합 광고 추이, 퍼널 분석 화면을 개발하고 신규 매체(카카오, 크리테오)와 지표(CPM)를 확장</li>
-<li><strong>주간 리포트</strong>: 막대, 퍼널, 영상, 소재별 분석과 최우수 광고를 담은 주간 리포트 페이지를 만들고 엑셀 다운로드를 지원</li>
-<li><strong>공통 차트 컴포넌트</strong>: Recharts 기반 이중 y축, 막대, 선, 원 차트와 공통 툴팁, 범례를 컴포넌트로 정리해 대시보드와 리포트에서 재사용</li>
-<li><strong>분석 필터</strong>: 지표 최대 10개 비교, 매체별 필터 선택 유지, 사용자 지정 열 구성 저장 등 분석 조건을 유지하는 필터를 구현</li>
-<li><strong>Tag-Center, 광고 측정</strong>: 광고 태그 요청 기능을 만들고 매체별 요청 형식을 표준화, GTM, GA4, 픽셀 설치와 전환 과집계 진단을 지원</li>
+<li>광고주 성과 대시보드와 Recharts 기반 공통 차트, 분석 필터 개발</li>
 </ul>
-<h3>사내 백오피스 - 운영 도구, 풀스택 개발</h3>
-<p>2024.10 ~ 2026.09</p>
-<p>데이터 재수집, 예약 내보내기 모니터링 등 광고 운영 도구 화면과 FastAPI, GraphQL API 개발</p>
+<h2>개발 생산성, 팀 리딩</h2>
 <ul>
-<li><strong>데이터 재수집 운영 기능</strong>: 매체, 리포트 유형별 재수집 요청 화면과 GraphQL mutation, 백엔드 API를 함께 개발</li>
-<li><strong>예약 내보내기 모니터링</strong>: 시트 애드온의 예약 실행 이력과 통계를 조직, 워크스페이스별로 보는 운영 화면과 조회 API를 함께 개발</li>
-<li><strong>API 서버 구축과 운영 조회 도메인</strong>: FastAPI, GraphQL 서버 환경을 구축하고, 사용자, 조직, 리포트 룰 조회와 자산 목록 전체 컬럼 필터/정렬을 구현</li>
+<li>사내 Claude Code 플러그인 마켓플레이스 구축, 팀 스크럼 마스터(2023 하반기, 2026 상반기)</li>
 </ul>
-<h3>MadGrow - AI 마케팅 자동화 플랫폼</h3>
-<p>2026.06 ~ 현재 (2026.10 런칭)</p>
-<p>SMB 타겟 마케팅 자동화 플랫폼 | 신규 제품의 프론트엔드, BFF, 인증, 온보딩 담당</p>
+<h2>학력, 자격</h2>
 <ul>
-<li><strong>온보딩 이어하기</strong>: 조직 선택부터 채널/데이터 연결, 첫 리포트 준비까지 다단계 온보딩을 만들고, 진행 상태를 서버에 저장해 중간에 나가도 멈춘 단계에서 이어 하도록 라우팅 가드와 캐시 기반 임시저장으로 구성</li>
-<li><strong>세션 갱신 시 화면 멈춤 제거</strong>: Next.js 미들웨어의 토큰 갱신이 화면 요청을 막아 로딩 표시 없이 멈춘 것처럼 보이던 문제를, 보이지 않는 prefetch 요청에서 미리 갱신하고 실제 요청은 막지 않도록 바꿔 해결. 401 응답은 갱신 후 1회 재시도</li>
-<li><strong>AI 에이전트 대화 성능</strong>: 긴 대화에서 입력할 때마다 대화 전체가 다시 그려지던 문제를 고쳐 렌더 테스트로 고정하고, 대화/알림 안읽음 표시를 실시간으로 반영</li>
-<li><strong>BFF와 인증</strong>: Route Handler 기반 HttpOnly 쿠키 세션과 서버 프록시를 구축하고, Cognito로 구글 원탭 로그인을 연동</li>
-</ul>
-<h3>개발 플랫폼, AI 생산성 - 사내 개발 도구, 배포 인프라</h3>
-<p>2026.01 ~ 현재</p>
-<p>사내 AI 플러그인 마켓플레이스, 브랜치 미리보기, 배포 워크플로우 운영</p>
-<ul>
-<li><strong>사내 Claude Code 플러그인 마켓플레이스 개설</strong>: 문서 작성, 배포 계획 등을 자동화하는 플러그인 28개를 운영하며 프론트엔드에서 백엔드, 기획까지 사용 확산</li>
-<li><strong>POC 공유 인프라(Playground)</strong>: 브랜치별 미리보기를 서버리스로 구축해 기획, 디자인, QA가 POC를 바로 확인하도록 표준화</li>
-<li><strong>배포 장애 원인 해결</strong>: 정적 서버 배포가 파일 수에 비례해 느려져 시간 제한에 걸리던 결함을 찾아 압축 해제를 병렬화하고, 의존성 업데이트를 추적하는 정기 워크플로우로 재발을 막음</li>
-</ul>
-<h3>AWS Cognito 기반 인증 서비스</h3>
-<p>2023.10 ~ 2023.12 (2026 리팩토링)</p>
-<p>사내외 여러 서비스가 공통으로 사용하는 통합 인증 서버 구축, 리팩토링</p>
-<ul>
-<li><strong>인증 리다이렉트 보안</strong>: 도메인 allowlist 기반 인증 흐름을 여러 서비스에 공통 적용해, 회사가 운영하는 사내외 서비스의 인증 서버로 정착시킴</li>
-<li>Next.js BFF 기반 Cognito 로그인, 회원가입, 비밀번호 관리, SES 이메일 인증 흐름 커스터마이징</li>
-<li>reCAPTCHA 기반 문의 폼 무차별 대입 공격 방어</li>
-<li>Yarn Berry Zero-Install의 레포 비대화, PnP 비호환 문제를 pnpm 전환으로 해결</li>
-<li>Docker 멀티스테이지 빌드와 Next.js standalone으로 빌드 시간 <strong>50% 단축</strong></li>
-</ul>
-<h2 id="education">학력, 자격</h2>
-<ul>
-<li>경기대학교 컴퓨터공학부 학사 (2021.02)</li>
-<li>정보처리기사 (2023.11)</li>
+<li>경기대학교 컴퓨터공학부 학사 (2021.02) · 정보처리기사 (2023.11)</li>
 </ul>
 </article>
+      </section>
+      <section class="panel" id="career" role="tabpanel" aria-labelledby="tab-career" hidden>
+      <section class="hero" aria-labelledby="career-name">
+        <div>
+          <h1 id="career-name">경력기술서</h1>
+          <p class="role">남승철 | Product Engineer</p>
+          <p class="tagline">매드업 2021.04 ~ 현재 | 광고 데이터 제품 개발</p>
+          <p class="contact"><a href="mailto:nexus2493@gmail.com">nexus2493@gmail.com</a></p>
+        </div>
+      </section>
+      <article class="content">
+
+<h2>핵심 프로젝트</h2>
+<h3>MadGrow - AI 마케팅 자동화 플랫폼</h3>
+<p class="meta">2026.06 ~ 현재 · Next.js(App Router, Route Handler BFF), TypeScript, Python, FastAPI, PostgreSQL, AWS(Cognito, Lambda, S3)</p>
+<p class="role-line">SMB 대상 AI 마케팅 자동화 신규 제품. 프론트엔드와 BFF를 중심으로 백엔드 API까지 맡아 런칭까지 개발</p>
+
+<p class="sub">1. 제품 기능</p>
+<ul>
+<li>광고 성과 개요 리포트의 리포트 탭을 실제 API에 연결하고, 캠페인 상세로 이어지는 드릴다운 구현</li>
+<li><strong>온보딩 이어 하기</strong>: 진행 상태를 서버에 저장해 멈춘 단계에서 이어 하도록 구성하고, 단계를 다 거치기 전에 완료로 기록되던 문제 등 진행 상태 버그 4개 수정</li>
+<li><strong>광고 계정 연동</strong>: OAuth 로그인을 팝업 방식으로 바꿔 온보딩 화면 상태를 유지하고, 진행 중에 취소할 수 있게 함</li>
+<li><strong>AI 에이전트 채팅</strong>: 스크린샷 첨부를 화면부터 저장까지 구현하고, 긴 대화의 입력 지연을 줄여 키 입력 반응 시간 p50 97.5ms → 5.8ms</li>
+</ul>
+
+<p class="sub">2. 인증과 BFF</p>
+<ul>
+<li>httpOnly 쿠키와 서버 프록시 기반 인증을 설계하고, 토큰 자동 재발급과 멀티 디바이스 세션 연동</li>
+<li>Google One Tap과 소셜 로그인을 화면부터 백엔드까지 구현하고, 소셜·일반 가입 계정을 하나로 통일</li>
+<li>화면 이동 때 토큰 갱신을 기다리느라 로딩 표시 없이 멈춰 보이던 문제 해결</li>
+<li>BFF 에러 로그에 엔드포인트와 요청·응답 내용을 남겨 원인을 추적할 수 있게 하고, 민감 값은 가림</li>
+</ul>
+
+<p class="sub">3. 백엔드 API (FastAPI)</p>
+<ul>
+<li><strong>Daily Report 발송</strong>: 전일 집계, 차트, AI 코멘트를 메일·Slack으로 보내는 발송 기능 개발</li>
+<li><strong>채팅 첨부 저장</strong>: 에이전트 채팅에 첨부한 이미지를 저장하고 대화를 다시 열어도 볼 수 있게 하는 기능 개발</li>
+<li><strong>로그인 지연 개선</strong>: 인증 Lambda가 새로 뜬 직후의 첫 로그인이 느리던 문제를 개선</li>
+</ul>
+
+<p class="sub">4. AI 에이전트 실시간 안읽음 알림</p>
+<ul>
+<li><strong>문제</strong>: 에이전트 답변과 결과를 놓치지 않게 안읽음을 보여야 했지만, 읽음 상태를 저장하는 곳도 실시간으로 알려 줄 수단도 없었음</li>
+<li><strong>설계·구현</strong>: 결정 사항을 문서로 정리해 합의하고, 읽음 상태 저장과 실시간 알림(SSE)을 백엔드부터 화면까지 구현. 조회 API를 기준으로 삼아 연결이 끊겨도 상태가 맞게 하고, 여러 탭을 열어도 연결은 하나만 유지</li>
+</ul>
+
+<h3>Google Sheets 애드온 - 광고 데이터 예약 내보내기 앱 (Sheet-Connector)</h3>
+<p class="meta">2025.09 ~ 2026.12 · React, Apps Script, Vitest, MSW · Google Workspace Marketplace 공식 출시</p>
+<p class="role-line">데이터센터 리포트를 구글 시트로 내보내고 정해진 주기로 갱신하는 애드온. 범위 정의부터 구글 심사, 출시까지 프론트엔드를 맡음</p>
+
+<p class="sub">1. 제품 기능</p>
+<ul>
+<li>시트 사이드바에서 조직·워크스페이스와 리포트를 골라 현재 시트 탭으로 내보내기</li>
+<li>리포트, 데이터 기간(최근 15일·30일, 월 누적 등), 대상 탭을 지정하는 예약 실행 생성·수정과 내보내기 내역</li>
+</ul>
+
+<p class="sub">2. 대용량 처리 위임</p>
+<ul>
+<li><strong>문제</strong>: Apps Script의 실행당 6분 제한과 메모리 한계로 대용량 광고 데이터 내보내기를 처리하기 어려움</li>
+<li><strong>해결</strong>: 데이터 처리와 예약 실행을 백엔드로 위임하는 구조를 주도하고, 애드온은 설정 요청과 결과 확인만 맡도록 분리</li>
+</ul>
+
+<p class="sub">3. React 전환과 출시</p>
+<ul>
+<li>Vanilla JS로 된 화면을 React로 전환하고 배포 파이프라인과 환경 분리를 구축해 2025.12 출시</li>
+</ul>
+
+<p class="sub">성과</p>
+<ul>
+<li>출시 후 시트 내보내기의 <strong>약 70%가 수동 내보내기 대신 예약 실행</strong>으로 처리됨(2026.10, 건수 기준)</li>
+</ul>
+
+<h3>LEVER Xpert - 데이터센터 (광고 데이터 통합, 리포트 생성)</h3>
+<p class="meta">2022.09 ~ 2026.12 · React, TypeScript, Module Federation, TanStack Query, Zustand</p>
+<p class="role-line">여러 광고 매체의 데이터를 모아 마케터가 가공하고 리포트로 만드는 데이터 업무 플랫폼. 호스트 앱과 리모트 앱으로 나뉜 마이크로 프론트엔드 구조에서 데이터센터, 매체 연동(연동 폼 표준화, 한/영 다국어), 멀티테넌시를 개발하고, 데이터센터 리팩토링(2024.08 ~ 2024.10)을 주도</p>
+
+<p class="sub">1. 서버 상태 관리 구조 개선</p>
+<ul>
+<li><strong>문제</strong>: 서버 응답을 별도 스토어에 복사해 편집하는 구조라, 같은 데이터를 중복 관리했고 응답이 갱신되면 편집 상태가 불필요하게 덮어써지게 됨</li>
+<li><strong>해결</strong>: 리포트 규칙을 TanStack Query 캐시 하나로 일원화하고, 편집 내용도 캐시에 직접 반영</li>
+<li><strong>결과</strong>: 복사·동기화 로직을 제거하고 데이터 일관성 확보. 같은 방식을 이후 신규 기능(간편 리포트)에 처음부터 적용</li>
+</ul>
+<p class="sub">2. 데이터 가공 조회와 매핑 테이블 최적화</p>
+<ul>
+<li>조회 한 번에 API 두 개를 순서대로 호출하던 것을 선택 컬럼을 테이블 응답에 포함해 1회로 줄이고, 결과가 같은 작업은 기존 캐시를 재사용</li>
+<li>컬럼이 많은 매핑 테이블에 가상화와 자동 포커스를 적용하고, 매핑 생성이 실패하면 마지막 저장 상태로 복구</li>
+</ul>
+<p class="sub">3. 셀프서브 간편 리포트</p>
+<ul>
+<li>매체 계정 선택부터 컬럼 구성, 리포트 확인까지 마케터가 직접 리포트를 만드는 4단계 흐름을 처음부터 출시까지 개발</li>
+<li>FSD 운영 가이드를 정해 처음 적용하고, 출시 전 15개 슬라이스에 단위 테스트 작성</li>
+</ul>
+<p class="sub">4. 멀티테넌시 클라이언트 구조 (조직 → 워크스페이스)</p>
+<ul>
+<li>조직 전환 시 토큰의 조직 정보를 검증하고, 다르면 재발급이 끝날 때까지 리모트 앱 렌더링을 차단</li>
+<li>스토리지에만 두던 조직 정보에 URL 우선 적용을 더해 외부 서비스 링크에서 특정 조직 화면으로 바로 진입</li>
+<li>조직·워크스페이스가 없으면 선택 화면으로 보내고, 상위 화면으로 돌아가면 하위 값을 자동으로 비워 잘못된 조합의 진입을 막음</li>
+</ul>
+<p class="sub">5. 번들 최적화와 구조 개선</p>
+<ul>
+<li>인라인 소스맵 분리와 아이콘 트리쉐이킹으로 호스트 앱 JS 약 19MB → 3.5MB. 아이콘 트리쉐이킹으로만 5개 앱 합계 13.7MB 감소</li>
+<li><strong>FSD 도입</strong>: 데이터 업로드와 호스트 앱까지 같은 구조를 적용하고 레이어 규칙을 린트로 강제</li>
+</ul>
+
+<h2>그 외 프로젝트</h2>
+<h3>사내 플랫폼과 운영 도구</h3>
+<p class="meta">2024.02 ~ 2026.11 · React, Next.js, Python, FastAPI, GraphQL, AWS Cognito</p>
+<ul>
+<li><strong>사내 백오피스</strong>: FastAPI·GraphQL 서버를 구축하고, 데이터 재수집 요청과 예약 내보내기 모니터링 등 운영 화면을 API까지 함께 개발</li>
+<li><strong>통합 인증 서비스</strong>: 여러 사내외 서비스가 함께 쓰는 Cognito 기반 로그인·회원가입 웹을 Next.js로 구축하고, App Router와 Route Handler BFF로 전환하며 리다이렉트 허용 도메인을 통합</li>
+</ul>
+
+<h3>디자인 시스템 - 사내 공통 컴포넌트</h3>
+<p class="meta">2025.12 ~ 현재 · React, Base UI, Tailwind, Storybook, Vitest</p>
+<ul>
+<li>Select, DatePicker, BaseTable, Toast 등 공통 컴포넌트를 헤드리스 패턴으로 만들고, Radix UI에서 Base UI로 전환</li>
+<li>changesets 기반 버전 관리와 패키지 배포를 구성하고, PR마다 Chromatic 시각 리뷰 자동화</li>
+</ul>
+
+<h3>LEVER Xpert - 인플루언서 마케팅 센터</h3>
+<p class="meta">2026.03 ~ 2026.05 · React, TanStack Query, TanStack Table, Chart.js, Tailwind, FSD</p>
+<p class="role-line">인스타그램 브랜디드 콘텐츠를 탐색하고 파트너십 광고로 전환해 성과를 분석하는 서비스. 전체 프론트엔드 흐름을 설계하고 개발</p>
+<ul>
+<li>이미지·동영상·캐러셀 콘텐츠 탐색과 파트너십 광고 생성 흐름 구현</li>
+<li>광고 코드 검증, 성과·팔로워 추이 차트와 공통 콘텐츠 컴포넌트 개발</li>
+</ul>
+
+<h3>Biz Lever - 광고주 성과 대시보드</h3>
+<p class="meta">2021.05 ~ 2022.08 · React, Recharts, SWR, Cypress</p>
+<ul>
+<li>매체별 성과 현황, 통합 광고 추이, 퍼널 분석 대시보드 개발</li>
+<li>Recharts 기반 공통 차트와 지표 비교·필터·열 구성 저장 기능 구현</li>
+</ul>
+
+<h2>개발 생산성, 팀 리딩</h2>
+<p class="meta">2023 ~ 현재</p>
+<ul>
+<li>사내 Claude Code 플러그인 마켓플레이스를 열어 백엔드, 기획까지 사용 확산</li>
+<li>OpenAPI 타입 자동 생성과 MSW 모킹으로 서버 완성 전 프론트 개발을 가능하게 하고, 데이터센터 테스트 실행 시간을 17초 → 11.7초로 단축</li>
+<li>정적 서버 배포가 파일 수에 비례해 느려져 시간 제한에 걸리던 결함을 찾아 압축 해제를 병렬화</li>
+<li>팀 스크럼 마스터(2023 하반기, 2026 상반기)로 스프린트 운영과 회고를 맡고, 스프린트 문서 작성을 플러그인으로 자동화</li>
+</ul>
+</article>
+      </section>
+      <section class="panel" id="timeline" role="tabpanel" aria-labelledby="tab-timeline" hidden>
+        <article class="content">
+          <h2>프로젝트 타임라인</h2>
+          <p>매드업 2021.04 ~ 현재 · 시간 순</p>
+          <div class="roadmap" role="img" aria-label="2021년부터 2026년까지 프로젝트 기간을 나타낸 로드맵 차트. 자세한 기간은 아래 표에 있음">
+            <div class="rm-grid">
+              <div class="rm-row rm-axis">
+                <div></div>
+                <div class="rm-track"><div class="rm-years"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>Biz Lever</strong><span>2021.05 ~ 2022.08</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv4 first" style="grid-column:5" title="2021.05 주력"></span><span class="rm-cell lv4" style="grid-column:6" title="2021.06 주력"></span><span class="rm-cell lv4" style="grid-column:7" title="2021.07 주력"></span><span class="rm-cell lv4" style="grid-column:8" title="2021.08 주력"></span><span class="rm-cell lv4" style="grid-column:9" title="2021.09 주력"></span><span class="rm-cell lv4" style="grid-column:10" title="2021.10 주력"></span><span class="rm-cell lv4" style="grid-column:11" title="2021.11 주력"></span><span class="rm-cell lv4" style="grid-column:12" title="2021.12 주력"></span><span class="rm-cell lv4" style="grid-column:13" title="2022.01 주력"></span><span class="rm-cell lv4" style="grid-column:14" title="2022.02 주력"></span><span class="rm-cell lv4" style="grid-column:15" title="2022.03 주력"></span><span class="rm-cell lv4" style="grid-column:16" title="2022.04 주력"></span><span class="rm-cell lv4" style="grid-column:17" title="2022.05 주력"></span><span class="rm-cell lv4" style="grid-column:18" title="2022.06 주력"></span><span class="rm-cell lv4" style="grid-column:19" title="2022.07 주력"></span><span class="rm-cell lv4 last" style="grid-column:20" title="2022.08 주력"></span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>LEVER Xpert</strong><span>2022.09 ~ 2026.12</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv4 first" style="grid-column:21" title="2022.09 주력"></span><span class="rm-cell lv4" style="grid-column:22" title="2022.10 주력"></span><span class="rm-cell lv4" style="grid-column:23" title="2022.11 주력"></span><span class="rm-cell lv4" style="grid-column:24" title="2022.12 주력"></span><span class="rm-cell lv4" style="grid-column:25" title="2023.01 주력"></span><span class="rm-cell lv4" style="grid-column:26" title="2023.02 주력"></span><span class="rm-cell lv4" style="grid-column:27" title="2023.03 주력"></span><span class="rm-cell lv4" style="grid-column:28" title="2023.04 주력"></span><span class="rm-cell lv4" style="grid-column:29" title="2023.05 주력"></span><span class="rm-cell lv4" style="grid-column:30" title="2023.06 주력"></span><span class="rm-cell lv4" style="grid-column:31" title="2023.07 주력"></span><span class="rm-cell lv4" style="grid-column:32" title="2023.08 주력"></span><span class="rm-cell lv4" style="grid-column:33" title="2023.09 주력"></span><span class="rm-cell lv4" style="grid-column:34" title="2023.10 주력"></span><span class="rm-cell lv4" style="grid-column:35" title="2023.11 주력"></span><span class="rm-cell lv4" style="grid-column:36" title="2023.12 주력"></span><span class="rm-cell lv4" style="grid-column:37" title="2024.01 주력"></span><span class="rm-cell lv4" style="grid-column:38" title="2024.02 주력"></span><span class="rm-cell lv4" style="grid-column:39" title="2024.03 주력"></span><span class="rm-cell lv4" style="grid-column:40" title="2024.04 주력"></span><span class="rm-cell lv4" style="grid-column:41" title="2024.05 주력"></span><span class="rm-cell lv4" style="grid-column:42" title="2024.06 주력"></span><span class="rm-cell lv4" style="grid-column:43" title="2024.07 주력"></span><span class="rm-cell lv4" style="grid-column:44" title="2024.08 주력"></span><span class="rm-cell lv4" style="grid-column:45" title="2024.09 주력"></span><span class="rm-cell lv4" style="grid-column:46" title="2024.10 주력"></span><span class="rm-cell lv4" style="grid-column:47" title="2024.11 주력"></span><span class="rm-cell lv4" style="grid-column:48" title="2024.12 주력"></span><span class="rm-cell lv4" style="grid-column:49" title="2025.01 주력"></span><span class="rm-cell lv4" style="grid-column:50" title="2025.02 주력"></span><span class="rm-cell lv4" style="grid-column:51" title="2025.03 주력"></span><span class="rm-cell lv4" style="grid-column:52" title="2025.04 주력"></span><span class="rm-cell lv4" style="grid-column:53" title="2025.05 주력"></span><span class="rm-cell lv4" style="grid-column:54" title="2025.06 주력"></span><span class="rm-cell lv4" style="grid-column:55" title="2025.07 주력"></span><span class="rm-cell lv4" style="grid-column:56" title="2025.08 주력"></span><span class="rm-cell lv0" style="grid-column:57" title="2025.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:58" title="2025.10 병행·유지"></span><span class="rm-cell lv4" style="grid-column:59" title="2025.11 주력"></span><span class="rm-cell lv0" style="grid-column:60" title="2025.12 병행·유지"></span><span class="rm-cell lv0" style="grid-column:61" title="2026.01 병행·유지"></span><span class="rm-cell lv4" style="grid-column:62" title="2026.02 주력"></span><span class="rm-cell lv0" style="grid-column:63" title="2026.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:64" title="2026.04 병행·유지"></span><span class="rm-cell lv0" style="grid-column:65" title="2026.05 병행·유지"></span><span class="rm-cell lv0" style="grid-column:66" title="2026.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:67" title="2026.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:68" title="2026.08 병행·유지"></span><span class="rm-cell lv0" style="grid-column:69" title="2026.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:70" title="2026.10 병행·유지"></span><span class="rm-cell lv0" style="grid-column:71" title="2026.11 병행·유지"></span><span class="rm-cell lv0 last" style="grid-column:72" title="2026.12 병행·유지"></span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>통합 인증 서비스</strong><span>2024.02 ~ 2026.11</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv0 first" style="grid-column:38" title="2024.02 병행·유지"></span><span class="rm-cell lv0" style="grid-column:39" title="2024.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:40" title="2024.04 병행·유지"></span><span class="rm-cell lv0" style="grid-column:41" title="2024.05 병행·유지"></span><span class="rm-cell lv0" style="grid-column:42" title="2024.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:43" title="2024.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:44" title="2024.08 병행·유지"></span><span class="rm-cell lv0" style="grid-column:45" title="2024.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:46" title="2024.10 병행·유지"></span><span class="rm-cell lv0" style="grid-column:47" title="2024.11 병행·유지"></span><span class="rm-cell lv0" style="grid-column:48" title="2024.12 병행·유지"></span><span class="rm-cell lv0" style="grid-column:49" title="2025.01 병행·유지"></span><span class="rm-cell lv0" style="grid-column:50" title="2025.02 병행·유지"></span><span class="rm-cell lv0" style="grid-column:51" title="2025.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:52" title="2025.04 병행·유지"></span><span class="rm-cell lv0" style="grid-column:53" title="2025.05 병행·유지"></span><span class="rm-cell lv0" style="grid-column:54" title="2025.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:55" title="2025.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:56" title="2025.08 병행·유지"></span><span class="rm-cell lv0" style="grid-column:57" title="2025.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:58" title="2025.10 병행·유지"></span><span class="rm-cell lv0" style="grid-column:59" title="2025.11 병행·유지"></span><span class="rm-cell lv0" style="grid-column:60" title="2025.12 병행·유지"></span><span class="rm-cell lv0" style="grid-column:61" title="2026.01 병행·유지"></span><span class="rm-cell lv0" style="grid-column:62" title="2026.02 병행·유지"></span><span class="rm-cell lv0" style="grid-column:63" title="2026.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:64" title="2026.04 병행·유지"></span><span class="rm-cell lv0" style="grid-column:65" title="2026.05 병행·유지"></span><span class="rm-cell lv0" style="grid-column:66" title="2026.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:67" title="2026.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:68" title="2026.08 병행·유지"></span><span class="rm-cell lv0" style="grid-column:69" title="2026.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:70" title="2026.10 병행·유지"></span><span class="rm-cell lv0 last" style="grid-column:71" title="2026.11 병행·유지"></span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>사내 백오피스</strong><span>2024.10 ~ 2026.09</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv0 first" style="grid-column:46" title="2024.10 병행·유지"></span><span class="rm-cell lv0" style="grid-column:47" title="2024.11 병행·유지"></span><span class="rm-cell lv0" style="grid-column:48" title="2024.12 병행·유지"></span><span class="rm-cell lv0" style="grid-column:49" title="2025.01 병행·유지"></span><span class="rm-cell lv0" style="grid-column:50" title="2025.02 병행·유지"></span><span class="rm-cell lv0" style="grid-column:51" title="2025.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:52" title="2025.04 병행·유지"></span><span class="rm-cell lv0" style="grid-column:53" title="2025.05 병행·유지"></span><span class="rm-cell lv0" style="grid-column:54" title="2025.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:55" title="2025.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:56" title="2025.08 병행·유지"></span><span class="rm-cell lv0" style="grid-column:57" title="2025.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:58" title="2025.10 병행·유지"></span><span class="rm-cell lv0" style="grid-column:59" title="2025.11 병행·유지"></span><span class="rm-cell lv0" style="grid-column:60" title="2025.12 병행·유지"></span><span class="rm-cell lv0" style="grid-column:61" title="2026.01 병행·유지"></span><span class="rm-cell lv0" style="grid-column:62" title="2026.02 병행·유지"></span><span class="rm-cell lv0" style="grid-column:63" title="2026.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:64" title="2026.04 병행·유지"></span><span class="rm-cell lv0" style="grid-column:65" title="2026.05 병행·유지"></span><span class="rm-cell lv0" style="grid-column:66" title="2026.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:67" title="2026.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:68" title="2026.08 병행·유지"></span><span class="rm-cell lv0 last" style="grid-column:69" title="2026.09 병행·유지"></span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>Google Sheets 애드온</strong><span>2025.09 ~ 2026.12</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv4 first" style="grid-column:57" title="2025.09 주력"></span><span class="rm-cell lv4" style="grid-column:58" title="2025.10 주력"></span><span class="rm-cell lv0" style="grid-column:59" title="2025.11 병행·유지"></span><span class="rm-cell lv0" style="grid-column:60" title="2025.12 병행·유지"></span><span class="rm-cell lv0" style="grid-column:61" title="2026.01 병행·유지"></span><span class="rm-cell lv0" style="grid-column:62" title="2026.02 병행·유지"></span><span class="rm-cell lv0" style="grid-column:63" title="2026.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:64" title="2026.04 병행·유지"></span><span class="rm-cell lv0" style="grid-column:65" title="2026.05 병행·유지"></span><span class="rm-cell lv0" style="grid-column:66" title="2026.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:67" title="2026.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:68" title="2026.08 병행·유지"></span><span class="rm-cell lv0" style="grid-column:69" title="2026.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:70" title="2026.10 병행·유지"></span><span class="rm-cell lv0" style="grid-column:71" title="2026.11 병행·유지"></span><span class="rm-cell lv0 last" style="grid-column:72" title="2026.12 병행·유지"></span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>디자인 시스템</strong><span>2025.12 ~ 현재</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv4 first" style="grid-column:60" title="2025.12 주력"></span><span class="rm-cell lv4" style="grid-column:61" title="2026.01 주력"></span><span class="rm-cell lv0" style="grid-column:62" title="2026.02 병행·유지"></span><span class="rm-cell lv0" style="grid-column:63" title="2026.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:64" title="2026.04 병행·유지"></span><span class="rm-cell lv4" style="grid-column:65" title="2026.05 주력"></span><span class="rm-cell lv0" style="grid-column:66" title="2026.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:67" title="2026.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:68" title="2026.08 병행·유지"></span><span class="rm-cell lv0" style="grid-column:69" title="2026.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:70" title="2026.10 병행·유지"></span><span class="rm-cell lv0" style="grid-column:71" title="2026.11 병행·유지"></span><span class="rm-cell lv0 last" style="grid-column:72" title="2026.12 병행·유지"></span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>인플루언서 마케팅 센터</strong><span>2026.03 ~ 2026.05</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv4 first" style="grid-column:63" title="2026.03 주력"></span><span class="rm-cell lv4" style="grid-column:64" title="2026.04 주력"></span><span class="rm-cell lv0 last" style="grid-column:65" title="2026.05 병행·유지"></span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>MadGrow</strong><span>2026.06 ~ 현재</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv4 first" style="grid-column:66" title="2026.06 주력"></span><span class="rm-cell lv4" style="grid-column:67" title="2026.07 주력"></span><span class="rm-cell lv4" style="grid-column:68" title="2026.08 주력"></span><span class="rm-cell lv4" style="grid-column:69" title="2026.09 주력"></span><span class="rm-cell lv4" style="grid-column:70" title="2026.10 주력"></span><span class="rm-cell lv4" style="grid-column:71" title="2026.11 주력"></span><span class="rm-cell lv4 last" style="grid-column:72" title="2026.12 주력"></span></div>
+              </div>
+            </div>
+            <div class="rm-legend"><span><i class="lv4"></i> 시기별 주력 프로젝트</span><span><i class="lv0"></i> 병행·유지</span></div>
+          </div>
+          <table class="timeline">
+            <thead>
+              <tr><th>기간</th><th>프로젝트</th><th>내용</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2021.05 ~ 2022.08</td><td>Biz Lever</td><td>광고주 성과 대시보드, 공통 차트</td></tr>
+              <tr><td>2022.09 ~ 2026.12</td><td>LEVER Xpert</td><td>광고 데이터센터, 셀프서브 간편 리포트, 멀티테넌시, MFE</td></tr>
+              <tr><td>2024.02 ~ 2026.11</td><td>통합 인증 서비스</td><td>Cognito 로그인·회원가입 웹 구축, App Router·BFF 전환</td></tr>
+              <tr><td>2024.10 ~ 2026.09</td><td>사내 백오피스</td><td>운영 도구 풀스택(FastAPI, GraphQL)</td></tr>
+              <tr><td>2025.09 ~ 2026.12</td><td>Google Sheets 애드온</td><td>예약 내보내기, Marketplace 출시(2025.12)</td></tr>
+              <tr><td>2025.12 ~ 현재</td><td>디자인 시스템</td><td>헤드리스 패턴 공통 컴포넌트, 입력·선택·테이블 공통화, 배포·운영 체계</td></tr>
+              <tr><td>2026.03 ~ 2026.05</td><td>인플루언서 마케팅 센터</td><td>파트너십 광고 생성, 성과 분석</td></tr>
+              <tr><td>2026.06 ~ 현재</td><td>MadGrow</td><td>신규 제품 프론트엔드, BFF, 인증·온보딩</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
     </main>
-    <footer class="footer"><span>남승철 | Frontend Engineer</span><span>Resume | White edition</span></footer>
-  </div> -->
+    <footer class="footer"><span>남승철 | Product Engineer</span><span>Resume</span></footer>
+  </div>
+  <script>
+    (function () {
+      var TABS = ['resume', 'career', 'timeline']
+      var TITLES = { resume: '남승철 | 이력서', career: '남승철 | 경력기술서', timeline: '남승철 | 프로젝트 타임라인' }
+      function show() {
+        var id = location.hash.slice(1)
+        if (TABS.indexOf(id) === -1) id = 'resume'
+        TABS.forEach(function (name) {
+          var panel = document.getElementById(name)
+          var tab = document.getElementById('tab-' + name)
+          var active = name === id
+          panel.hidden = !active
+          tab.setAttribute('aria-selected', String(active))
+        })
+        document.body.dataset.tab = id
+        document.title = TITLES[id]
+      }
+      window.addEventListener('hashchange', function () { show(); window.scrollTo(0, 0) })
+      show()
+    })()
+  </script>
 </body>
 
 </html>
