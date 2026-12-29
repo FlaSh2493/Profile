@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="남승철 Product Engineer 이력서 | 광고 데이터 제품, 신규 제품 출시, 프론트엔드·BFF·API">
+  <title>남승철 | Product Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #2c2c2b;
+      --muted: #73716c;
+      --canvas: #fff;
+      --soft: #f9f8f7;
+      --surface: #f0efed;
+      --line: #e6e5e3;
+      --blue: #2783de;
+      --blue-soft: #e5f2fc;
+      --green: #46a171;
+      --green-soft: #e8f1ec;
+      --serif: Georgia, "Noto Serif KR", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--canvas)
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased
+    }
+
+    a {
+      color: inherit
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 36px 72px
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 20px
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: .11em;
+      color: var(--muted);
+      text-transform: uppercase
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .nav a {
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: 4px 0
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--blue);
+      border-color: currentColor;
+      outline: none
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 48px 0 36px
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: #256fae;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    .eyebrow:before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--blue);
+      display: inline-block
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 64px);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      margin: 0;
+      font-weight: 790
+    }
+
+    .role {
+      margin: 12px 0 0;
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -.02em
+    }
+
+    .tagline {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 16px
+    }
+
+    .contact {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--muted)
+    }
+
+    .contact a {
+      color: var(--blue);
+      text-decoration: none
+    }
+
+    .contact a:hover,
+    .contact a:focus-visible {
+      text-decoration: underline
+    }
+
+    .hero-panel {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px 26px;
+      position: relative
+    }
+
+    .hero-panel:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--blue)
+    }
+
+    .panel-label {
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin: 4px 0 16px
+    }
+
+    .metric {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .metric:last-child {
+      border-bottom: 0;
+      padding-bottom: 2px
+    }
+
+    .metric strong {
+      font-size: 23px;
+      letter-spacing: -.04em;
+      color: var(--blue)
+    }
+
+    .metric span {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: right
+    }
+
+    .intro {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 22px 0 24px
+    }
+
+    .intro-label {
+      font-size: 11px;
+      font-weight: 750;
+      color: var(--muted);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 14px
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .highlight {
+      display: flex;
+      gap: 12px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 14px;
+      line-height: 1.5
+    }
+
+    .highlight-index {
+      flex: 0 0 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: var(--blue-soft);
+      color: #236ca9;
+      font-size: 11px;
+      font-weight: 800
+    }
+
+    .content {
+      max-width: 920px;
+      margin: 0 auto
+    }
+
+    h2 {
+      font-size: 25px;
+      line-height: 1.25;
+      letter-spacing: -.035em;
+      margin: 48px 0 20px;
+      padding: 0 0 13px;
+      border-bottom: 1px solid var(--line);
+      position: relative
+    }
+
+    h2:after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 44px;
+      height: 2px;
+      background: var(--blue)
+    }
+
+    h3 {
+      font-size: 19px;
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      margin: 30px 0 9px;
+      padding-left: 13px;
+      border-left: 3px solid var(--blue);
+      scroll-margin-top: 18px
+    }
+
+    h3+p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650
+    }
+
+    p {
+      margin: 10px 0 13px
+    }
+
+    ul {
+      padding-left: 22px;
+      margin: 12px 0 20px
+    }
+
+    ul ul {
+      margin: 5px 0 8px;
+      padding-left: 20px
+    }
+
+    li {
+      padding-left: 3px;
+      margin: 7px 0
+    }
+
+    li::marker {
+      color: #76aede
+    }
+
+    strong {
+      font-weight: 750;
+      color: #222220
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 22px;
+      font-size: 14px
+    }
+
+    th,
+    td {
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line)
+    }
+
+    th {
+      font-size: 12px;
+      letter-spacing: .04em;
+      color: var(--muted);
+      font-weight: 700;
+      background: var(--soft)
+    }
+
+    tr:last-child td {
+      border-bottom: 0
+    }
+
+    table:first-of-type {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden
+    }
+
+    blockquote {
+      margin: 16px 0;
+      padding: 12px 16px;
+      border-left: 3px solid var(--blue);
+      background: var(--blue-soft);
+      color: #35546e;
+      border-radius: 0 8px 8px 0
+    }
+
+    .content>p {
+      color: var(--muted)
+    }
+
+    .other-title {
+      font-size: 16px;
+      line-height: 1.4;
+      letter-spacing: -.02em;
+      margin: 22px 0 4px;
+      font-weight: 750
+    }
+
+    .other-period {
+      margin-left: 8px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--muted)
+    }
+
+    .content h2#projects~h3 {
+      margin-top: 34px
+    }
+
+    .content h2#projects~h3+ul,
+    .content h2#projects~h3+p+ul {
+      padding-left: 22px
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      margin-top: 56px;
+      padding-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px
+    }
+
+    @media(max-width:760px) {
+      .shell {
+        padding: 0 20px 48px
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px 0;
+        gap: 10px
+      }
+
+      .nav {
+        gap: 14px
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 36px 0 28px
+      }
+
+      .hero-panel {
+        max-width: none
+      }
+
+      .highlights {
+        grid-template-columns: 1fr;
+        gap: 9px
+      }
+
+      .highlight {
+        padding: 13px 14px
+      }
+
+      .content {
+        width: 100%
+      }
+
+      h2 {
+        font-size: 22px;
+        margin-top: 38px
+      }
+
+      h3 {
+        font-size: 18px;
+        margin-top: 26px
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: normal
+      }
+
+      th,
+      td {
+        min-width: 110px;
+        padding: 9px 10px
+      }
+
+      .footer {
+        flex-direction: column
+      }
+    }
+
+    @media(max-width:420px) {
+      .shell {
+        padding-left: 16px;
+        padding-right: 16px
+      }
+
+      .nav {
+        font-size: 12px;
+        gap: 12px
+      }
+
+      .role {
+        font-size: 19px
+      }
+
+      .tagline {
+        font-size: 15px
+      }
+
+      .hero-panel {
+        padding: 20px
+      }
+
+      .metric strong {
+        font-size: 21px
+      }
+
+      .highlight {
+        font-size: 13px
+      }
+    }
+
+    @media print {
+      body {
+        font-size: 10.5pt
+      }
+
+      .shell {
+        max-width: none;
+        padding: 0 16mm 10mm
+      }
+
+      .topbar {
+        padding: 0 0 8mm
+      }
+
+      .nav {
+        display: none
+      }
+
+      .hero {
+        padding: 12mm 0 8mm
+      }
+
+      .intro {
+        padding: 6mm 0
+      }
+
+      .highlights {
+        gap: 5mm
+      }
+
+      .highlight {
+        font-size: 9.5pt
+      }
+
+      h2 {
+        margin-top: 12mm;
+        font-size: 18pt
+      }
+
+      h3 {
+        margin-top: 7mm;
+        font-size: 13pt
+      }
+
+      a {
+        text-decoration: none
+      }
+
+      .footer {
+        margin-top: 12mm
+      }
+
+      table {
+        break-inside: avoid
+      }
+
+      li {
+        break-inside: avoid
+      }
+
+      h2,
+      h3 {
+        break-after: avoid
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+    }
+  </style>
+  <style>
+    .tabs{display:flex;gap:4px}
+    .tab{appearance:none;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--muted);padding:8px 14px;border-bottom:2px solid transparent;text-decoration:none;cursor:pointer}
+    .tab:hover,.tab:focus-visible{color:var(--blue);outline:none}
+    .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--blue)}
+    .panel[hidden]{display:none}
+    .meta{margin:0 0 6px;color:var(--muted);font-size:13px;font-weight:650}
+    .role-line{margin:4px 0 12px;font-size:14px}
+    .sub{margin:18px 0 6px;font-weight:750}
+    .timeline{width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+    .roadmap{border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;margin:14px 0 26px;overflow-x:auto;background:var(--canvas)}
+    .rm-grid{min-width:640px}
+    .rm-row{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:12px;min-height:38px}
+    .rm-row+.rm-row{border-top:1px dashed var(--line)}
+    .rm-label{font-size:13px;line-height:1.3}
+    .rm-label strong{display:block;font-size:13.5px}
+    .rm-label span{color:var(--muted);font-size:11.5px}
+    .rm-track{position:relative;height:38px;background-image:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px calc(100% / 6))}
+    .rm-bar{position:absolute;top:10px;height:18px;border-radius:5px;background:#9db8d6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .rm-bar.is-ongoing{background:var(--blue)}
+    .rm-bar.is-ongoing::after{content:"";position:absolute;right:-1px;top:50%;width:0;height:0;border-left:7px solid var(--blue);border-top:9px solid transparent;border-bottom:9px solid transparent;transform:translate(100%,-50%)}
+    .rm-axis .rm-track{height:auto;background:none}
+    .rm-years{display:grid;grid-template-columns:repeat(6,1fr);font-size:11.5px;color:var(--muted);font-weight:700}
+    .rm-years span{padding-left:4px;border-left:1px solid var(--line)}
+    .rm-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:12px;color:var(--muted)}
+    .rm-legend i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .rm-scale{display:inline-flex;align-items:center;gap:3px}
+    .rm-track.heat{display:grid;grid-template-columns:repeat(72,1fr);align-items:center}
+    .rm-cell{height:18px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .rm-cell.first{border-radius:5px 0 0 5px}
+    .rm-cell.last{border-radius:0 5px 5px 0}
+    .rm-cell.first.last{border-radius:5px}
+    .lv0{background:#e6edf5}
+    .lv1{background:#c3d7ec}
+    .lv2{background:#93b8de}
+    .lv3{background:#5291d2}
+    .lv4{background:#2172c4}
+    @media print{
+      .tabs,.footer{display:none}
+      body[data-tab="resume"] .shell{padding:0 12mm 6mm}
+      body[data-tab="resume"] .hero{padding:6mm 0 4mm}
+      body[data-tab="resume"] h1{font-size:28pt}
+      body[data-tab="resume"] h2{margin-top:6mm;font-size:14pt}
+      body[data-tab="resume"] h3{margin-top:4mm;font-size:11.5pt}
+      body[data-tab="resume"] ul{margin:4px 0 8px}
+      body[data-tab="resume"] li{margin:2px 0}
+      body[data-tab="resume"] table{margin:6px 0 10px}
+      body[data-tab="resume"] th,body[data-tab="resume"] td{padding:5px 8px}
+      body[data-tab="resume"] .intro{padding:4mm 0}
+    }
+  </style>
+</head>
+
+<body data-tab="resume">
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">Resume</div>
+      <nav class="tabs" role="tablist" aria-label="문서">
+        <a class="tab" role="tab" id="tab-resume" href="#resume" aria-controls="resume" aria-selected="true">이력서</a>
+        <a class="tab" role="tab" id="tab-career" href="#career" aria-controls="career" aria-selected="false">경력기술서</a>
+        <a class="tab" role="tab" id="tab-timeline" href="#timeline" aria-controls="timeline" aria-selected="false">타임라인</a>
+      </nav>
+    </header>
+    <main>
+      <section class="panel" id="resume" role="tabpanel" aria-labelledby="tab-resume">
+      <section class="hero" aria-labelledby="name">
+        <div>
+          <h1 id="name">남승철</h1>
+          <p class="role">Product Engineer</p>
+          <p class="tagline">광고 데이터 제품 6년 | 신규 제품 출시, 프론트엔드부터 BFF·API까지</p>
+          <p class="contact"><a href="mailto:nexus2493@gmail.com">nexus2493@gmail.com</a></p>
+        </div>
+      </section>
+      <section class="intro" aria-labelledby="summary-label">
+        <p class="intro-label" id="summary-label">Summary</p>
+        <ul>
+          <li>약 6년간 광고 데이터 제품을 만들며 MadGrow, Google Sheets 애드온, 셀프서브 간편 리포트를 출시까지 개발</li>
+          <li>프론트엔드를 중심으로 Next.js BFF와 FastAPI 백엔드까지 맡아 화면부터 API까지 한 흐름으로 구현</li>
+          <li>광고 콘텐츠 탐색부터 파트너십 광고 생성, 광고 코드 검증, 성과 분석까지 광고 업무 흐름 구현</li>
+          <li>Google Sheets 애드온 출시 후 시트 내보내기의 약 70%가 예약 실행으로 처리됨</li>
+          <li>사내 디자인 시스템을 구축·운영하며 입력·선택·테이블 컴포넌트를 공통화</li>
+        </ul>
+      </section>
+      <article class="content">
+<h2>기술</h2>
+<table>
+<tbody>
+<tr><td>Frontend</td><td>React, TypeScript, Next.js(App Router), Module Federation, FSD</td></tr>
+<tr><td>BFF, Backend</td><td>Next.js Route Handler, SSE, Python, FastAPI, GraphQL, PostgreSQL</td></tr>
+<tr><td>데이터, 상태</td><td>TanStack Query, TanStack Table, TanStack Virtual, Zustand, react-hook-form, Recharts, Chart.js</td></tr>
+<tr><td>인프라, 인증</td><td>AWS(Cognito, Lambda, S3), Docker, GitHub Actions</td></tr>
+<tr><td>UI, 테스트</td><td>Base UI, Radix UI, Tailwind, Vanilla Extract, Storybook, Vitest, Testing Library, MSW</td></tr>
+<tr><td>AI</td><td>Claude Code(플러그인, 스킬)</td></tr>
+</tbody>
+</table>
+<h2>경력</h2>
+<p><strong>매드업</strong> | 프론트엔드 개발 | 2021.04 ~ 현재</p>
+<h2>핵심 프로젝트</h2>
+<h3>MadGrow - AI 마케팅 자동화 플랫폼</h3>
+<p>2026.06 ~ 현재</p>
+<ul>
+<li>신규 제품의 프론트엔드와 Next.js BFF를 중심으로 FastAPI 백엔드 API까지 개발</li>
+<li>광고 성과 리포트 탭 API 연결과 드릴다운, 온보딩 이어 하기, OAuth 팝업 연동 구현</li>
+<li>httpOnly 쿠키와 서버 프록시 기반 인증, Google One Tap·소셜 로그인 연동</li>
+<li>AI 에이전트 채팅의 실시간 안읽음 알림(SSE)과 스크린샷 첨부를 화면부터 API까지 구현하고, 키 입력 반응 시간 p50을 <strong>97.5ms → 5.8ms</strong>로 개선</li>
+<li>전일 성과를 메일·Slack으로 보내는 Daily Report 발송 등 백엔드 API 개발</li>
+</ul>
+<h3>Google Sheets 애드온 - 광고 데이터 예약 내보내기 앱 (Sheet-Connector)</h3>
+<p>2025.09 ~ 2026.12 | Google Workspace Marketplace 공식 출시</p>
+<ul>
+<li>시트로 리포트를 내보내고 정기적으로 갱신하는 예약 실행 기능을 개발하고, Apps Script 실행 제한 때문에 데이터 처리를 백엔드로 위임하는 구조를 주도</li>
+<li>출시 후 시트 내보내기의 <strong>약 70%가 예약 실행</strong>으로 처리됨(2026.10, 건수 기준)</li>
+</ul>
+<h3>LEVER Xpert - 데이터센터 (광고 데이터 통합, 리포트 생성)</h3>
+<p>2022.09 ~ 2026.12</p>
+<ul>
+<li>광고 데이터센터의 서버 상태를 TanStack Query 캐시로 일원화하고, 선택 컬럼을 테이블 응답에 포함해 조회당 API 호출 2회 → 1회</li>
+<li>대용량 매핑 테이블에 컬럼 가상화와 자동 포커스를 적용하고, 매핑 생성 실패 시 자동 복구 구현</li>
+<li>마케터가 직접 리포트를 만드는 4단계 셀프서브 간편 리포트를 처음부터 출시까지 개발</li>
+<li>조직 단위 토큰 제어와 계층형 진입 제어로 멀티테넌시 클라이언트 구조 개선</li>
+<li>인라인 소스맵 분리와 아이콘 트리쉐이킹으로 호스트 앱 JS <strong>약 19MB → 3.5MB</strong> 축소</li>
+</ul>
+<h2>그 외 프로젝트</h2>
+<h3>사내 플랫폼과 운영 도구</h3>
+<p>2024.02 ~ 2026.11</p>
+<ul>
+<li><strong>사내 백오피스</strong>: FastAPI·GraphQL 서버를 구축하고, 데이터 재수집 요청과 예약 내보내기 모니터링 운영 화면을 API까지 함께 개발</li>
+<li><strong>통합 인증 서비스</strong>: AWS Cognito 기반 로그인·회원가입 웹을 Next.js로 구축하고 App Router와 BFF로 전환</li>
+</ul>
+<h3>디자인 시스템 - 사내 공통 컴포넌트</h3>
+<p>2025.12 ~ 현재</p>
+<ul>
+<li>Select, DatePicker, BaseTable, Toast 등 공통 컴포넌트를 헤드리스 패턴으로 구현</li>
+<li>Radix UI → Base UI 전환과 changesets·Chromatic 기반 배포·시각 리뷰 체계 구성</li>
+</ul>
+<h3>LEVER Xpert - 인플루언서 마케팅 센터</h3>
+<p>2026.03 ~ 2026.05</p>
+<ul>
+<li>콘텐츠 탐색, 파트너십 광고 생성, 광고 코드 검증, 성과 분석까지 전체 프론트엔드 흐름 설계 및 개발</li>
+<li>이미지·동영상·캐러셀 콘텐츠 갤러리와 Chart.js 기반 광고 성과 차트 구현</li>
+</ul>
+<h3>Biz Lever - 광고주 성과 대시보드</h3>
+<p>2021.05 ~ 2022.08</p>
+<ul>
+<li>광고주 성과 대시보드와 Recharts 기반 공통 차트, 분석 필터 개발</li>
+</ul>
+<h2>개발 생산성, 팀 리딩</h2>
+<ul>
+<li>사내 Claude Code 플러그인 마켓플레이스 구축, 팀 스크럼 마스터(2023 하반기, 2026 상반기)</li>
+</ul>
+<h2>학력, 자격</h2>
+<ul>
+<li>경기대학교 컴퓨터공학부 학사 (2021.02) · 정보처리기사 (2023.11)</li>
+</ul>
+</article>
+      </section>
+      <section class="panel" id="career" role="tabpanel" aria-labelledby="tab-career" hidden>
+      <section class="hero" aria-labelledby="career-name">
+        <div>
+          <h1 id="career-name">경력기술서</h1>
+          <p class="role">남승철 | Product Engineer</p>
+          <p class="tagline">매드업 2021.04 ~ 현재 | 광고 데이터 제품 개발</p>
+          <p class="contact"><a href="mailto:nexus2493@gmail.com">nexus2493@gmail.com</a></p>
+        </div>
+      </section>
+      <article class="content">
+
+<h2>핵심 프로젝트</h2>
+<h3>MadGrow - AI 마케팅 자동화 플랫폼</h3>
+<p class="meta">2026.06 ~ 현재 · Next.js(App Router, Route Handler BFF), TypeScript, Python, FastAPI, PostgreSQL, AWS(Cognito, Lambda, S3)</p>
+<p class="role-line">SMB 대상 AI 마케팅 자동화 신규 제품. 프론트엔드와 BFF를 중심으로 백엔드 API까지 맡아 런칭까지 개발</p>
+
+<p class="sub">1. 제품 기능</p>
+<ul>
+<li>광고 성과 개요 리포트의 리포트 탭을 실제 API에 연결하고, 캠페인 상세로 이어지는 드릴다운 구현</li>
+<li><strong>온보딩 이어 하기</strong>: 진행 상태를 서버에 저장해 멈춘 단계에서 이어 하도록 구성하고, 단계를 다 거치기 전에 완료로 기록되던 문제 등 진행 상태 버그 4개 수정</li>
+<li><strong>광고 계정 연동</strong>: OAuth 로그인을 팝업 방식으로 바꿔 온보딩 화면 상태를 유지하고, 진행 중에 취소할 수 있게 함</li>
+<li><strong>AI 에이전트 채팅</strong>: 스크린샷 첨부를 화면부터 저장까지 구현하고, 긴 대화의 입력 지연을 줄여 키 입력 반응 시간 p50 97.5ms → 5.8ms</li>
+</ul>
+
+<p class="sub">2. 인증과 BFF</p>
+<ul>
+<li>httpOnly 쿠키와 서버 프록시 기반 인증을 설계하고, 토큰 자동 재발급과 멀티 디바이스 세션 연동</li>
+<li>Google One Tap과 소셜 로그인을 화면부터 백엔드까지 구현하고, 소셜·일반 가입 계정을 하나로 통일</li>
+<li>화면 이동 때 토큰 갱신을 기다리느라 로딩 표시 없이 멈춰 보이던 문제 해결</li>
+<li>BFF 에러 로그에 엔드포인트와 요청·응답 내용을 남겨 원인을 추적할 수 있게 하고, 민감 값은 가림</li>
+</ul>
+
+<p class="sub">3. 백엔드 API (FastAPI)</p>
+<ul>
+<li><strong>Daily Report 발송</strong>: 전일 집계, 차트, AI 코멘트를 메일·Slack으로 보내는 발송 기능 개발</li>
+<li><strong>채팅 첨부 저장</strong>: 에이전트 채팅에 첨부한 이미지를 저장하고 대화를 다시 열어도 볼 수 있게 하는 기능 개발</li>
+<li><strong>로그인 지연 개선</strong>: 인증 Lambda가 새로 뜬 직후의 첫 로그인이 느리던 문제를 개선</li>
+</ul>
+
+<p class="sub">4. AI 에이전트 실시간 안읽음 알림</p>
+<ul>
+<li><strong>문제</strong>: 에이전트 답변과 결과를 놓치지 않게 안읽음을 보여야 했지만, 읽음 상태를 저장하는 곳도 실시간으로 알려 줄 수단도 없었음</li>
+<li><strong>설계·구현</strong>: 결정 사항을 문서로 정리해 합의하고, 읽음 상태 저장과 실시간 알림(SSE)을 백엔드부터 화면까지 구현. 조회 API를 기준으로 삼아 연결이 끊겨도 상태가 맞게 하고, 여러 탭을 열어도 연결은 하나만 유지</li>
+</ul>
+
+<h3>Google Sheets 애드온 - 광고 데이터 예약 내보내기 앱 (Sheet-Connector)</h3>
+<p class="meta">2025.09 ~ 2026.12 · React, Apps Script, Vitest, MSW · Google Workspace Marketplace 공식 출시</p>
+<p class="role-line">데이터센터 리포트를 구글 시트로 내보내고 정해진 주기로 갱신하는 애드온. 범위 정의부터 구글 심사, 출시까지 프론트엔드를 맡음</p>
+
+<p class="sub">1. 제품 기능</p>
+<ul>
+<li>시트 사이드바에서 조직·워크스페이스와 리포트를 골라 현재 시트 탭으로 내보내기</li>
+<li>리포트, 데이터 기간(최근 15일·30일, 월 누적 등), 대상 탭을 지정하는 예약 실행 생성·수정과 내보내기 내역</li>
+</ul>
+
+<p class="sub">2. 대용량 처리 위임</p>
+<ul>
+<li><strong>문제</strong>: Apps Script의 실행당 6분 제한과 메모리 한계로 대용량 광고 데이터 내보내기를 처리하기 어려움</li>
+<li><strong>해결</strong>: 데이터 처리와 예약 실행을 백엔드로 위임하는 구조를 주도하고, 애드온은 설정 요청과 결과 확인만 맡도록 분리</li>
+</ul>
+
+<p class="sub">3. React 전환과 출시</p>
+<ul>
+<li>Vanilla JS로 된 화면을 React로 전환하고 배포 파이프라인과 환경 분리를 구축해 2025.12 출시</li>
+</ul>
+
+<p class="sub">성과</p>
+<ul>
+<li>출시 후 시트 내보내기의 <strong>약 70%가 수동 내보내기 대신 예약 실행</strong>으로 처리됨(2026.10, 건수 기준)</li>
+</ul>
+
+<h3>LEVER Xpert - 데이터센터 (광고 데이터 통합, 리포트 생성)</h3>
+<p class="meta">2022.09 ~ 2026.12 · React, TypeScript, Module Federation, TanStack Query, Zustand</p>
+<p class="role-line">여러 광고 매체의 데이터를 모아 마케터가 가공하고 리포트로 만드는 데이터 업무 플랫폼. 호스트 앱과 리모트 앱으로 나뉜 마이크로 프론트엔드 구조에서 데이터센터, 매체 연동(연동 폼 표준화, 한/영 다국어), 멀티테넌시를 개발하고, 데이터센터 리팩토링(2024.08 ~ 2024.10)을 주도</p>
+
+<p class="sub">1. 서버 상태 관리 구조 개선</p>
+<ul>
+<li><strong>문제</strong>: 서버 응답을 별도 스토어에 복사해 편집하는 구조라, 같은 데이터를 중복 관리했고 응답이 갱신되면 편집 상태가 불필요하게 덮어써지게 됨</li>
+<li><strong>해결</strong>: 리포트 규칙을 TanStack Query 캐시 하나로 일원화하고, 편집 내용도 캐시에 직접 반영</li>
+<li><strong>결과</strong>: 복사·동기화 로직을 제거하고 데이터 일관성 확보. 같은 방식을 이후 신규 기능(간편 리포트)에 처음부터 적용</li>
+</ul>
+<p class="sub">2. 데이터 가공 조회와 매핑 테이블 최적화</p>
+<ul>
+<li>조회 한 번에 API 두 개를 순서대로 호출하던 것을 선택 컬럼을 테이블 응답에 포함해 1회로 줄이고, 결과가 같은 작업은 기존 캐시를 재사용</li>
+<li>컬럼이 많은 매핑 테이블에 가상화와 자동 포커스를 적용하고, 매핑 생성이 실패하면 마지막 저장 상태로 복구</li>
+</ul>
+<p class="sub">3. 셀프서브 간편 리포트</p>
+<ul>
+<li>매체 계정 선택부터 컬럼 구성, 리포트 확인까지 마케터가 직접 리포트를 만드는 4단계 흐름을 처음부터 출시까지 개발</li>
+<li>FSD 운영 가이드를 정해 처음 적용하고, 출시 전 15개 슬라이스에 단위 테스트 작성</li>
+</ul>
+<p class="sub">4. 멀티테넌시 클라이언트 구조 (조직 → 워크스페이스)</p>
+<ul>
+<li>조직 전환 시 토큰의 조직 정보를 검증하고, 다르면 재발급이 끝날 때까지 리모트 앱 렌더링을 차단</li>
+<li>스토리지에만 두던 조직 정보에 URL 우선 적용을 더해 외부 서비스 링크에서 특정 조직 화면으로 바로 진입</li>
+<li>조직·워크스페이스가 없으면 선택 화면으로 보내고, 상위 화면으로 돌아가면 하위 값을 자동으로 비워 잘못된 조합의 진입을 막음</li>
+</ul>
+<p class="sub">5. 번들 최적화와 구조 개선</p>
+<ul>
+<li>인라인 소스맵 분리와 아이콘 트리쉐이킹으로 호스트 앱 JS 약 19MB → 3.5MB. 아이콘 트리쉐이킹으로만 5개 앱 합계 13.7MB 감소</li>
+<li><strong>FSD 도입</strong>: 데이터 업로드와 호스트 앱까지 같은 구조를 적용하고 레이어 규칙을 린트로 강제</li>
+</ul>
+
+<h2>그 외 프로젝트</h2>
+<h3>사내 플랫폼과 운영 도구</h3>
+<p class="meta">2024.02 ~ 2026.11 · React, Next.js, Python, FastAPI, GraphQL, AWS Cognito</p>
+<ul>
+<li><strong>사내 백오피스</strong>: FastAPI·GraphQL 서버를 구축하고, 데이터 재수집 요청과 예약 내보내기 모니터링 등 운영 화면을 API까지 함께 개발</li>
+<li><strong>통합 인증 서비스</strong>: 여러 사내외 서비스가 함께 쓰는 Cognito 기반 로그인·회원가입 웹을 Next.js로 구축하고, App Router와 Route Handler BFF로 전환하며 리다이렉트 허용 도메인을 통합</li>
+</ul>
+
+<h3>디자인 시스템 - 사내 공통 컴포넌트</h3>
+<p class="meta">2025.12 ~ 현재 · React, Base UI, Tailwind, Storybook, Vitest</p>
+<ul>
+<li>Select, DatePicker, BaseTable, Toast 등 공통 컴포넌트를 헤드리스 패턴으로 만들고, Radix UI에서 Base UI로 전환</li>
+<li>changesets 기반 버전 관리와 패키지 배포를 구성하고, PR마다 Chromatic 시각 리뷰 자동화</li>
+</ul>
+
+<h3>LEVER Xpert - 인플루언서 마케팅 센터</h3>
+<p class="meta">2026.03 ~ 2026.05 · React, TanStack Query, TanStack Table, Chart.js, Tailwind, FSD</p>
+<p class="role-line">인스타그램 브랜디드 콘텐츠를 탐색하고 파트너십 광고로 전환해 성과를 분석하는 서비스. 전체 프론트엔드 흐름을 설계하고 개발</p>
+<ul>
+<li>이미지·동영상·캐러셀 콘텐츠 탐색과 파트너십 광고 생성 흐름 구현</li>
+<li>광고 코드 검증, 성과·팔로워 추이 차트와 공통 콘텐츠 컴포넌트 개발</li>
+</ul>
+
+<h3>Biz Lever - 광고주 성과 대시보드</h3>
+<p class="meta">2021.05 ~ 2022.08 · React, Recharts, SWR, Cypress</p>
+<ul>
+<li>매체별 성과 현황, 통합 광고 추이, 퍼널 분석 대시보드 개발</li>
+<li>Recharts 기반 공통 차트와 지표 비교·필터·열 구성 저장 기능 구현</li>
+</ul>
+
+<h2>개발 생산성, 팀 리딩</h2>
+<p class="meta">2023 ~ 현재</p>
+<ul>
+<li>사내 Claude Code 플러그인 마켓플레이스를 열어 백엔드, 기획까지 사용 확산</li>
+<li>OpenAPI 타입 자동 생성과 MSW 모킹으로 서버 완성 전 프론트 개발을 가능하게 하고, 데이터센터 테스트 실행 시간을 17초 → 11.7초로 단축</li>
+<li>정적 서버 배포가 파일 수에 비례해 느려져 시간 제한에 걸리던 결함을 찾아 압축 해제를 병렬화</li>
+<li>팀 스크럼 마스터(2023 하반기, 2026 상반기)로 스프린트 운영과 회고를 맡고, 스프린트 문서 작성을 플러그인으로 자동화</li>
+</ul>
+</article>
+      </section>
+      <section class="panel" id="timeline" role="tabpanel" aria-labelledby="tab-timeline" hidden>
+        <article class="content">
+          <h2>프로젝트 타임라인</h2>
+          <p>매드업 2021.04 ~ 현재 · 시간 순</p>
+          <div class="roadmap" role="img" aria-label="2021년부터 2026년까지 프로젝트 기간을 나타낸 로드맵 차트. 자세한 기간은 아래 표에 있음">
+            <div class="rm-grid">
+              <div class="rm-row rm-axis">
+                <div></div>
+                <div class="rm-track"><div class="rm-years"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>Biz Lever</strong><span>2021.05 ~ 2022.08</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv4 first" style="grid-column:5" title="2021.05 주력"></span><span class="rm-cell lv4" style="grid-column:6" title="2021.06 주력"></span><span class="rm-cell lv4" style="grid-column:7" title="2021.07 주력"></span><span class="rm-cell lv4" style="grid-column:8" title="2021.08 주력"></span><span class="rm-cell lv4" style="grid-column:9" title="2021.09 주력"></span><span class="rm-cell lv4" style="grid-column:10" title="2021.10 주력"></span><span class="rm-cell lv4" style="grid-column:11" title="2021.11 주력"></span><span class="rm-cell lv4" style="grid-column:12" title="2021.12 주력"></span><span class="rm-cell lv4" style="grid-column:13" title="2022.01 주력"></span><span class="rm-cell lv4" style="grid-column:14" title="2022.02 주력"></span><span class="rm-cell lv4" style="grid-column:15" title="2022.03 주력"></span><span class="rm-cell lv4" style="grid-column:16" title="2022.04 주력"></span><span class="rm-cell lv4" style="grid-column:17" title="2022.05 주력"></span><span class="rm-cell lv4" style="grid-column:18" title="2022.06 주력"></span><span class="rm-cell lv4" style="grid-column:19" title="2022.07 주력"></span><span class="rm-cell lv4 last" style="grid-column:20" title="2022.08 주력"></span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>LEVER Xpert</strong><span>2022.09 ~ 2026.12</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv4 first" style="grid-column:21" title="2022.09 주력"></span><span class="rm-cell lv4" style="grid-column:22" title="2022.10 주력"></span><span class="rm-cell lv4" style="grid-column:23" title="2022.11 주력"></span><span class="rm-cell lv4" style="grid-column:24" title="2022.12 주력"></span><span class="rm-cell lv4" style="grid-column:25" title="2023.01 주력"></span><span class="rm-cell lv4" style="grid-column:26" title="2023.02 주력"></span><span class="rm-cell lv4" style="grid-column:27" title="2023.03 주력"></span><span class="rm-cell lv4" style="grid-column:28" title="2023.04 주력"></span><span class="rm-cell lv4" style="grid-column:29" title="2023.05 주력"></span><span class="rm-cell lv4" style="grid-column:30" title="2023.06 주력"></span><span class="rm-cell lv4" style="grid-column:31" title="2023.07 주력"></span><span class="rm-cell lv4" style="grid-column:32" title="2023.08 주력"></span><span class="rm-cell lv4" style="grid-column:33" title="2023.09 주력"></span><span class="rm-cell lv4" style="grid-column:34" title="2023.10 주력"></span><span class="rm-cell lv4" style="grid-column:35" title="2023.11 주력"></span><span class="rm-cell lv4" style="grid-column:36" title="2023.12 주력"></span><span class="rm-cell lv4" style="grid-column:37" title="2024.01 주력"></span><span class="rm-cell lv4" style="grid-column:38" title="2024.02 주력"></span><span class="rm-cell lv4" style="grid-column:39" title="2024.03 주력"></span><span class="rm-cell lv4" style="grid-column:40" title="2024.04 주력"></span><span class="rm-cell lv4" style="grid-column:41" title="2024.05 주력"></span><span class="rm-cell lv4" style="grid-column:42" title="2024.06 주력"></span><span class="rm-cell lv4" style="grid-column:43" title="2024.07 주력"></span><span class="rm-cell lv4" style="grid-column:44" title="2024.08 주력"></span><span class="rm-cell lv4" style="grid-column:45" title="2024.09 주력"></span><span class="rm-cell lv4" style="grid-column:46" title="2024.10 주력"></span><span class="rm-cell lv4" style="grid-column:47" title="2024.11 주력"></span><span class="rm-cell lv4" style="grid-column:48" title="2024.12 주력"></span><span class="rm-cell lv4" style="grid-column:49" title="2025.01 주력"></span><span class="rm-cell lv4" style="grid-column:50" title="2025.02 주력"></span><span class="rm-cell lv4" style="grid-column:51" title="2025.03 주력"></span><span class="rm-cell lv4" style="grid-column:52" title="2025.04 주력"></span><span class="rm-cell lv4" style="grid-column:53" title="2025.05 주력"></span><span class="rm-cell lv4" style="grid-column:54" title="2025.06 주력"></span><span class="rm-cell lv4" style="grid-column:55" title="2025.07 주력"></span><span class="rm-cell lv4" style="grid-column:56" title="2025.08 주력"></span><span class="rm-cell lv0" style="grid-column:57" title="2025.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:58" title="2025.10 병행·유지"></span><span class="rm-cell lv4" style="grid-column:59" title="2025.11 주력"></span><span class="rm-cell lv0" style="grid-column:60" title="2025.12 병행·유지"></span><span class="rm-cell lv0" style="grid-column:61" title="2026.01 병행·유지"></span><span class="rm-cell lv4" style="grid-column:62" title="2026.02 주력"></span><span class="rm-cell lv0" style="grid-column:63" title="2026.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:64" title="2026.04 병행·유지"></span><span class="rm-cell lv0" style="grid-column:65" title="2026.05 병행·유지"></span><span class="rm-cell lv0" style="grid-column:66" title="2026.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:67" title="2026.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:68" title="2026.08 병행·유지"></span><span class="rm-cell lv0" style="grid-column:69" title="2026.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:70" title="2026.10 병행·유지"></span><span class="rm-cell lv0" style="grid-column:71" title="2026.11 병행·유지"></span><span class="rm-cell lv0 last" style="grid-column:72" title="2026.12 병행·유지"></span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>통합 인증 서비스</strong><span>2024.02 ~ 2026.11</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv0 first" style="grid-column:38" title="2024.02 병행·유지"></span><span class="rm-cell lv0" style="grid-column:39" title="2024.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:40" title="2024.04 병행·유지"></span><span class="rm-cell lv0" style="grid-column:41" title="2024.05 병행·유지"></span><span class="rm-cell lv0" style="grid-column:42" title="2024.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:43" title="2024.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:44" title="2024.08 병행·유지"></span><span class="rm-cell lv0" style="grid-column:45" title="2024.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:46" title="2024.10 병행·유지"></span><span class="rm-cell lv0" style="grid-column:47" title="2024.11 병행·유지"></span><span class="rm-cell lv0" style="grid-column:48" title="2024.12 병행·유지"></span><span class="rm-cell lv0" style="grid-column:49" title="2025.01 병행·유지"></span><span class="rm-cell lv0" style="grid-column:50" title="2025.02 병행·유지"></span><span class="rm-cell lv0" style="grid-column:51" title="2025.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:52" title="2025.04 병행·유지"></span><span class="rm-cell lv0" style="grid-column:53" title="2025.05 병행·유지"></span><span class="rm-cell lv0" style="grid-column:54" title="2025.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:55" title="2025.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:56" title="2025.08 병행·유지"></span><span class="rm-cell lv0" style="grid-column:57" title="2025.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:58" title="2025.10 병행·유지"></span><span class="rm-cell lv0" style="grid-column:59" title="2025.11 병행·유지"></span><span class="rm-cell lv0" style="grid-column:60" title="2025.12 병행·유지"></span><span class="rm-cell lv0" style="grid-column:61" title="2026.01 병행·유지"></span><span class="rm-cell lv0" style="grid-column:62" title="2026.02 병행·유지"></span><span class="rm-cell lv0" style="grid-column:63" title="2026.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:64" title="2026.04 병행·유지"></span><span class="rm-cell lv0" style="grid-column:65" title="2026.05 병행·유지"></span><span class="rm-cell lv0" style="grid-column:66" title="2026.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:67" title="2026.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:68" title="2026.08 병행·유지"></span><span class="rm-cell lv0" style="grid-column:69" title="2026.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:70" title="2026.10 병행·유지"></span><span class="rm-cell lv0 last" style="grid-column:71" title="2026.11 병행·유지"></span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>사내 백오피스</strong><span>2024.10 ~ 2026.09</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv0 first" style="grid-column:46" title="2024.10 병행·유지"></span><span class="rm-cell lv0" style="grid-column:47" title="2024.11 병행·유지"></span><span class="rm-cell lv0" style="grid-column:48" title="2024.12 병행·유지"></span><span class="rm-cell lv0" style="grid-column:49" title="2025.01 병행·유지"></span><span class="rm-cell lv0" style="grid-column:50" title="2025.02 병행·유지"></span><span class="rm-cell lv0" style="grid-column:51" title="2025.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:52" title="2025.04 병행·유지"></span><span class="rm-cell lv0" style="grid-column:53" title="2025.05 병행·유지"></span><span class="rm-cell lv0" style="grid-column:54" title="2025.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:55" title="2025.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:56" title="2025.08 병행·유지"></span><span class="rm-cell lv0" style="grid-column:57" title="2025.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:58" title="2025.10 병행·유지"></span><span class="rm-cell lv0" style="grid-column:59" title="2025.11 병행·유지"></span><span class="rm-cell lv0" style="grid-column:60" title="2025.12 병행·유지"></span><span class="rm-cell lv0" style="grid-column:61" title="2026.01 병행·유지"></span><span class="rm-cell lv0" style="grid-column:62" title="2026.02 병행·유지"></span><span class="rm-cell lv0" style="grid-column:63" title="2026.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:64" title="2026.04 병행·유지"></span><span class="rm-cell lv0" style="grid-column:65" title="2026.05 병행·유지"></span><span class="rm-cell lv0" style="grid-column:66" title="2026.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:67" title="2026.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:68" title="2026.08 병행·유지"></span><span class="rm-cell lv0 last" style="grid-column:69" title="2026.09 병행·유지"></span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>Google Sheets 애드온</strong><span>2025.09 ~ 2026.12</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv4 first" style="grid-column:57" title="2025.09 주력"></span><span class="rm-cell lv4" style="grid-column:58" title="2025.10 주력"></span><span class="rm-cell lv0" style="grid-column:59" title="2025.11 병행·유지"></span><span class="rm-cell lv0" style="grid-column:60" title="2025.12 병행·유지"></span><span class="rm-cell lv0" style="grid-column:61" title="2026.01 병행·유지"></span><span class="rm-cell lv0" style="grid-column:62" title="2026.02 병행·유지"></span><span class="rm-cell lv0" style="grid-column:63" title="2026.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:64" title="2026.04 병행·유지"></span><span class="rm-cell lv0" style="grid-column:65" title="2026.05 병행·유지"></span><span class="rm-cell lv0" style="grid-column:66" title="2026.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:67" title="2026.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:68" title="2026.08 병행·유지"></span><span class="rm-cell lv0" style="grid-column:69" title="2026.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:70" title="2026.10 병행·유지"></span><span class="rm-cell lv0" style="grid-column:71" title="2026.11 병행·유지"></span><span class="rm-cell lv0 last" style="grid-column:72" title="2026.12 병행·유지"></span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>디자인 시스템</strong><span>2025.12 ~ 현재</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv4 first" style="grid-column:60" title="2025.12 주력"></span><span class="rm-cell lv4" style="grid-column:61" title="2026.01 주력"></span><span class="rm-cell lv0" style="grid-column:62" title="2026.02 병행·유지"></span><span class="rm-cell lv0" style="grid-column:63" title="2026.03 병행·유지"></span><span class="rm-cell lv0" style="grid-column:64" title="2026.04 병행·유지"></span><span class="rm-cell lv4" style="grid-column:65" title="2026.05 주력"></span><span class="rm-cell lv0" style="grid-column:66" title="2026.06 병행·유지"></span><span class="rm-cell lv0" style="grid-column:67" title="2026.07 병행·유지"></span><span class="rm-cell lv0" style="grid-column:68" title="2026.08 병행·유지"></span><span class="rm-cell lv0" style="grid-column:69" title="2026.09 병행·유지"></span><span class="rm-cell lv0" style="grid-column:70" title="2026.10 병행·유지"></span><span class="rm-cell lv0" style="grid-column:71" title="2026.11 병행·유지"></span><span class="rm-cell lv0 last" style="grid-column:72" title="2026.12 병행·유지"></span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>인플루언서 마케팅 센터</strong><span>2026.03 ~ 2026.05</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv4 first" style="grid-column:63" title="2026.03 주력"></span><span class="rm-cell lv4" style="grid-column:64" title="2026.04 주력"></span><span class="rm-cell lv0 last" style="grid-column:65" title="2026.05 병행·유지"></span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-label"><strong>MadGrow</strong><span>2026.06 ~ 현재</span></div>
+                <div class="rm-track heat"><span class="rm-cell lv4 first" style="grid-column:66" title="2026.06 주력"></span><span class="rm-cell lv4" style="grid-column:67" title="2026.07 주력"></span><span class="rm-cell lv4" style="grid-column:68" title="2026.08 주력"></span><span class="rm-cell lv4" style="grid-column:69" title="2026.09 주력"></span><span class="rm-cell lv4" style="grid-column:70" title="2026.10 주력"></span><span class="rm-cell lv4" style="grid-column:71" title="2026.11 주력"></span><span class="rm-cell lv4 last" style="grid-column:72" title="2026.12 주력"></span></div>
+              </div>
+            </div>
+            <div class="rm-legend"><span><i class="lv4"></i> 시기별 주력 프로젝트</span><span><i class="lv0"></i> 병행·유지</span></div>
+          </div>
+          <table class="timeline">
+            <thead>
+              <tr><th>기간</th><th>프로젝트</th><th>내용</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2021.05 ~ 2022.08</td><td>Biz Lever</td><td>광고주 성과 대시보드, 공통 차트</td></tr>
+              <tr><td>2022.09 ~ 2026.12</td><td>LEVER Xpert</td><td>광고 데이터센터, 셀프서브 간편 리포트, 멀티테넌시, MFE</td></tr>
+              <tr><td>2024.02 ~ 2026.11</td><td>통합 인증 서비스</td><td>Cognito 로그인·회원가입 웹 구축, App Router·BFF 전환</td></tr>
+              <tr><td>2024.10 ~ 2026.09</td><td>사내 백오피스</td><td>운영 도구 풀스택(FastAPI, GraphQL)</td></tr>
+              <tr><td>2025.09 ~ 2026.12</td><td>Google Sheets 애드온</td><td>예약 내보내기, Marketplace 출시(2025.12)</td></tr>
+              <tr><td>2025.12 ~ 현재</td><td>디자인 시스템</td><td>헤드리스 패턴 공통 컴포넌트, 입력·선택·테이블 공통화, 배포·운영 체계</td></tr>
+              <tr><td>2026.03 ~ 2026.05</td><td>인플루언서 마케팅 센터</td><td>파트너십 광고 생성, 성과 분석</td></tr>
+              <tr><td>2026.06 ~ 현재</td><td>MadGrow</td><td>신규 제품 프론트엔드, BFF, 인증·온보딩</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+    <footer class="footer"><span>남승철 | Product Engineer</span><span>Resume</span></footer>
+  </div>
+  <script>
+    (function () {
+      var TABS = ['resume', 'career', 'timeline']
+      var TITLES = { resume: '남승철 | 이력서', career: '남승철 | 경력기술서', timeline: '남승철 | 프로젝트 타임라인' }
+      function show() {
+        var id = location.hash.slice(1)
+        if (TABS.indexOf(id) === -1) id = 'resume'
+        TABS.forEach(function (name) {
+          var panel = document.getElementById(name)
+          var tab = document.getElementById('tab-' + name)
+          var active = name === id
+          panel.hidden = !active
+          tab.setAttribute('aria-selected', String(active))
+        })
+        document.body.dataset.tab = id
+        document.title = TITLES[id]
+      }
+      window.addEventListener('hashchange', function () { show(); window.scrollTo(0, 0) })
+      show()
+    })()
+  </script>
+</body>
+
+</html>
